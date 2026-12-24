@@ -18,7 +18,7 @@ interface FaqSectionProps {
 export function FaqSection({
   limit,
   showViewAll = false,
-  title = "Frequently Asked Questions",
+  title = "FAQs",
   subtitle,
   eyebrow = "Help & Information",
   layout = "centered",

@@ -5,9 +5,9 @@ import FaqSection from "@/components/FaqSection";
 import { SITE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions (FAQ) | SS Metals",
+  title: "FAQs (FAQ) | SS Metals",
   description:
-    "Find answers to frequently asked questions about stainless steel grades, custom Kalvat utensils, Urgent Requirement stock, MTC certification, and placing orders with SS Metals Moradabad.",
+    "Find answers to FAQs about stainless steel grades, custom Kalvat utensils, Urgent Requirement stock, MTC certification, and placing orders with SS Metals Moradabad.",
 };
 
 const HIGHLIGHTS = [
@@ -37,7 +37,7 @@ export default function FaqPage() {
           <span className="inline-block rounded-full bg-brass/20 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-brass">
             Help Center & Knowledge Base · Est. {SITE.est}
           </span>
-          <h1 className="h-page mt-3">Frequently asked questions</h1>
+          <h1 className="h-page mt-3">FAQs</h1>
           <p className="mt-4 text-base sm:text-lg text-steel-200 leading-relaxed">
             Everything you need to know about our unfinished Kalvat utensils, industrial metal supply,
             custom farma fabrication, steel grades, and ordering process.
@@ -79,7 +79,7 @@ export default function FaqPage() {
       {/* Main FAQ Component (Centered Header on Top, FAQs Below) */}
       <FaqSection
         layout="centered"
-        title="Frequently Asked Questions"
+        title="FAQs"
       />
 
       {/* Support & Assistance CTA */}

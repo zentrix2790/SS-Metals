@@ -2,20 +2,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   Boxes,
-  ChevronRight,
-  ClipboardList,
-  DraftingCompass,
   Factory,
   Layers,
   MapPin,
   Package,
-  PackageCheck,
   ShieldCheck,
-  Truck,
   Utensils,
   Warehouse,
 } from "lucide-react";
-import CountUp from "@/components/CountUp";
 import FaqSection from "@/components/FaqSection";
 import SmartImage from "@/components/SmartImage";
 import ProcessCarousel from "@/components/home/ProcessCarousel";
@@ -23,7 +17,7 @@ import CompanyStorySections from "@/components/home/CompanyStorySections";
 import BeginningSection from "@/components/home/BeginningSection";
 import JourneySection from "@/components/home/JourneySection";
 import PhilosophySection from "@/components/home/PhilosophySection";
-import { INFRA, MANUFACTURED_LINES, STATS, SUPPLIED_LINES, waLink } from "@/lib/site";
+import { INFRA, waLink } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -262,7 +256,7 @@ export default function HomePage() {
 
       <PhilosophySection />
 
-      {/* Frequently Asked Questions (Top 4) */}
+      {/* FAQs (Top 4) */}
       <FaqSection limit={4} showViewAll bgClassName="bg-white" />
 
       <section className="bg-ink text-white overflow-hidden">

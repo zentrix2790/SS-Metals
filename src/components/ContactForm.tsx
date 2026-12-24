@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Layers, Plus, Trash2, Truck, UserRound } from "lucide-react";
 import { submitSiteEnquiry } from "@/lib/ss-flow-enquiry";
 
 type ProductSpec = { key: string; label: string; unit?: string; required: boolean; value: string; type?: "select" | "number" | "text"; options?: string[] };
@@ -237,13 +237,24 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
   }
 
   if (state === "done") {
-    return <div className="rounded border border-emerald-300 bg-emerald-50 p-6" role="status"><h2 className="font-display text-2xl font-semibold text-emerald-900">Enquiry received</h2><p className="mt-1 text-sm text-emerald-900">Thank you. Our team will contact you shortly. For urgent requests, call +91 9410480440.</p></div>;
+    return (
+      <div className="rounded-2xl border-t-4 border-brass bg-ink p-8 text-white shadow-lg" role="status">
+        <CheckCircle2 aria-hidden="true" className="mb-4 size-9 text-brass" />
+        <h2 className="font-display text-3xl font-semibold">Enquiry received</h2>
+        <p className="mt-2 text-steel-200">Thank you. Our team will contact you shortly.</p>
+        <p className="mt-4 text-sm">For urgent requests, call <a href="tel:+919410480440" className="text-brass underline">+91 9410480440</a>.</p>
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-7">
+    <form onSubmit={onSubmit} className="enquiry-form overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-lg shadow-ink/5">
+      <header className="border-b-4 border-brass bg-ink px-5 py-6 text-white sm:px-8">
+        <h2 className="font-display text-3xl font-semibold">Request a quote</h2>
+        <p className="mt-1 text-sm text-steel-200">Fields marked * are required.</p>
+      </header>
       <section className="space-y-4" aria-labelledby="customer-details-heading">
-        <h2 id="customer-details-heading" className="font-display text-xl font-semibold text-ink">Your details</h2>
+        <h3 id="customer-details-heading" className="enquiry-heading"><UserRound aria-hidden="true" />Your details</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label className="label" htmlFor="name">Contact person *</label><input id="name" name="name" required minLength={2} maxLength={120} className="field" autoComplete="name" /></div>
           <div><label className="label" htmlFor="company">Company / firm</label><input id="company" name="company" maxLength={120} className="field" autoComplete="organization" /></div>
@@ -256,22 +267,13 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
       <section className="space-y-4" aria-labelledby="items-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="items-heading" className="font-display text-xl font-semibold text-ink">Materials required</h2>
-            <p className="mt-1 text-sm text-steel-600">Choose from our current ERP catalog.</p>
+            <h3 id="items-heading" className="enquiry-heading"><Layers aria-hidden="true" />Materials required</h3>
+            <p className="mt-1 text-sm text-steel-500">Select the products and quantities you need.</p>
           </div>
-          <button
-            type="button"
-            className="btn btn-outline gap-2"
-            disabled={lines.length >= 10}
-            onClick={handleAddItem}
-          >
-            <Plus className="h-4 w-4" />
-            Add another item
-          </button>
         </div>
-        {state === "loading" && <p className="text-sm text-steel-600" role="status">Loading products…</p>}
+        {state === "loading" && <p className="text-sm text-steel-500" role="status">Loading products…</p>}
         {state === "error" && !products.length && <div className="flex items-center gap-3 rounded border border-amber-300 bg-amber-50 p-3 text-sm" role="alert"><span>{error || "Products could not be loaded."}</span><button type="button" className="font-semibold underline" onClick={() => void loadProducts()}>Retry</button></div>}
-        {state === "ready" && !products.length && <p className="text-sm text-steel-600">No products are available right now.</p>}
+        {state === "ready" && !products.length && <p className="text-sm text-steel-500">No products are available right now.</p>}
         <div className="space-y-4">
           {lines.map((line, index) => {
             const chosen = line.selectedProduct;
@@ -329,7 +331,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                 key={line.key}
                 role="group"
                 aria-label={`Item ${index + 1}`}
-                className={`scroll-mt-24 space-y-4 rounded-lg border bg-white p-4 sm:p-5 shadow-xs transition-all duration-300 ${
+                className={`scroll-mt-36 space-y-4 rounded-xl border bg-steel-50 p-4 sm:p-5 transition-all duration-300 ${
                   highlightedKey === line.key
                     ? "border-brand ring-2 ring-brand/30 shadow-md"
                     : "border-steel-200"
@@ -414,7 +416,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                     );
                   })}
                   {line.parentProductId && variants.length > 1 && !line.productVariantId ? (
-                    <p className="sm:col-span-2 text-sm text-steel-600">Select a valid combination of the available specifications.</p>
+                    <p className="sm:col-span-2 text-sm text-steel-500">Select a valid combination of the available specifications.</p>
                   ) : null}
                   {chosen?.displayName ? (
                     <p className="sm:col-span-2 text-sm font-medium text-ink">Selected specification: {chosen.displayName}</p>
@@ -472,7 +474,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
           <div className="pt-1">
             <button
               type="button"
-              className="btn btn-outline gap-2 text-sm"
+              className="btn w-full rounded-lg border border-dashed border-brand/50 text-brand hover:bg-brand-light"
               onClick={handleAddItem}
             >
               <Plus className="h-4 w-4" />
@@ -482,10 +484,14 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
         )}
       </section>
 
-      <section className="space-y-4"><h2 className="font-display text-xl font-semibold text-ink">Delivery and other details</h2><div className="grid gap-4 sm:grid-cols-2"><div><label className="label" htmlFor="deliveryDate">Required delivery date (optional)</label><input id="deliveryDate" name="deliveryDate" type="date" className="field" /></div><div className="sm:col-span-2"><label className="label" htmlFor="remarks">Commercial remarks (optional)</label><textarea id="remarks" name="remarks" className="field" rows={3} maxLength={1000} /></div></div></section>
+      <section className="space-y-4" aria-labelledby="delivery-heading">
+        <h3 id="delivery-heading" className="enquiry-heading"><Truck aria-hidden="true" />Delivery details</h3>
+        <div className="grid gap-4 sm:grid-cols-2"><div><label className="label" htmlFor="deliveryDate">Required delivery date (optional)</label><input id="deliveryDate" name="deliveryDate" type="date" className="field" /></div><div className="sm:col-span-2"><label className="label" htmlFor="remarks">Commercial remarks (optional)</label><textarea id="remarks" name="remarks" className="field" rows={3} maxLength={1000} /></div></div></section>
       <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      {state === "error" && Boolean(error) && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
-      <button className="btn btn-primary" disabled={state === "sending" || state === "loading" || !products.length} type="submit">{state === "sending" ? "Sending…" : "Send enquiry"}</button>
+      <div className="space-y-3 border-t border-steel-200 bg-steel-50 px-5 py-5 sm:px-8">
+      {state === "error" && products.length > 0 && Boolean(error) && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
+      <button className="btn btn-primary w-full rounded-lg sm:w-auto" disabled={state === "sending" || state === "loading" || !products.length} type="submit">{state === "sending" ? "Sending…" : "Send enquiry"}<ArrowUpRight aria-hidden="true" className="size-4" /></button>
+      </div>
     </form>
   );
 }

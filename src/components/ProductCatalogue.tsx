@@ -126,53 +126,40 @@ export default function ProductCatalogue({
 
       {active && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 p-0 sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]"
           onClick={() => setActive(null)}
           role="dialog"
           aria-modal="true"
           aria-label={active.name}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-auto rounded-t bg-white sm:rounded"
+            className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/70 bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid md:grid-cols-2">
-              <SmartImage src={active.image_url} alt={active.name} className="aspect-square w-full" />
-              <div className="p-6">
-                <p className="text-sm text-steel-500">{active.category}</p>
-                <h2 className="font-display text-3xl font-bold">{active.name}</h2>
-                <p className="mt-3 text-sm text-steel-700">{active.description}</p>
-                {Object.keys(active.specs).length > 0 && (
-                  <>
-                    <h3 className="mt-5 font-display text-lg font-semibold">
-                      Technical specifications
-                    </h3>
-                    <dl className="mt-2 divide-y divide-steel-100 text-sm">
-                      {Object.entries(active.specs).map(([k, v]) => (
-                        <div key={k} className="grid grid-cols-[110px_1fr] gap-2 py-1.5">
-                          <dt className="font-medium text-steel-700">{k}</dt>
-                          <dd>{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </>
-                )}
-                <div className="mt-6 flex flex-wrap gap-2">
+            <div className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
+              <div className="flex min-h-52 items-center justify-center bg-steel-50 p-3 sm:min-h-64 sm:p-5">
+                <SmartImage src={active.image_url} alt={active.name} className="aspect-square w-full rounded-lg object-contain" />
+              </div>
+              <div className="flex flex-col justify-center p-4 sm:p-6">
+                <p className="text-xs font-medium text-brass-dark">{active.category}</p>
+                <h2 className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">{active.name}</h2>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-steel-700">{active.description}</p>
+                <div className="mt-5 flex flex-col gap-2">
                   <a
                     href={waLink(`Hello, I am inquiring about ${active.name}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-primary min-h-10 px-3 py-2 text-xs sm:text-sm"
                   >
                     Inquire on WhatsApp
                   </a>
                   <Link
                     href={`/contact?product=${encodeURIComponent(active.name)}`}
-                    className="btn btn-outline"
+                    className="btn btn-outline min-h-10 px-3 py-2 text-xs sm:text-sm"
                   >
                     Request quotation
                   </Link>
-                  <button type="button" onClick={() => setActive(null)} className="btn btn-outline">
+                  <button type="button" onClick={() => setActive(null)} className="btn min-h-10 border border-steel-200 px-3 py-2 text-xs text-steel-700 hover:bg-steel-50 sm:text-sm">
                     Close
                   </button>
                 </div>

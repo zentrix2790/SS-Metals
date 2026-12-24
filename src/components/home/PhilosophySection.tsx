@@ -15,7 +15,7 @@ export default function PhilosophySection() {
         <div className="quoteBlock" data-aos="fade-up">
           <p className="eyebrow">Our Philosophy</p>
           <h2>One Principle Has Remained Unchanged.</h2>
-          <blockquote>“Deliver the Best Quality Possible to the Customer.”</blockquote>
+          <blockquote>“Deliver the Best Quality to the Customer.”</blockquote>
         </div>
         <div className="valueGrid">
           {values.map(([Icon, title, text], index) => <article key={title} data-aos="fade-up" data-aos-delay={index * 70}><Icon /><div><h3>{title}</h3><p>{text}</p></div></article>)}

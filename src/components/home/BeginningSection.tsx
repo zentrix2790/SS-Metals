@@ -12,7 +12,7 @@ export default function BeginningSection() {
             height={800}
             className="aspect-[4/3] w-full object-cover rounded-[12px] shadow-[0_20px_44px_rgba(7,31,43,0.12)] [filter:sepia(0.45)_saturate(0.7)_contrast(0.95)]"
           />
-          <figcaption className="absolute z-10 -bottom-5 left-5 rounded-[8px] border border-white/35 bg-[#8e6918]/95 px-[18px] py-3.5 text-[0.8rem] text-white shadow-[0_16px_36px_rgba(7,31,43,0.18),0_4px_12px_rgba(7,31,43,0.08)]">
+          <figcaption className="absolute z-10 -bottom-5 left-5 rounded-[8px] border border-white/35 bg-brass-dark px-[18px] py-3.5 text-[0.8rem] text-white shadow-[0_16px_36px_rgba(7,31,43,0.18),0_4px_12px_rgba(7,31,43,0.08)]">
             <span className="block text-[0.67rem] font-semibold uppercase tracking-[0.1em] text-white/90 mb-[3px]">Trading Roots</span>
             <span className="block font-semibold">Salem Stainless-Steel Coils</span>
           </figcaption>

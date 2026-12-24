@@ -216,7 +216,7 @@ export default function CompanyProfileExperience() {
         <p>Meet the visionary leaders steering SS Metals with rich experience, strategic growth, and modern engineering.</p>
       </div>
       <div className={styles.leaderGrid}>
-        {leaders.map(({ initials, name, role, note, image }, index) => (
+        {leaders.map(({ name, role, note, image }, index) => (
           <article key={name} className={styles.leaderCard} data-aos="fade-up" data-aos-delay={index * 80}>
             <div className={styles.leaderMedia}>
               {image ? (
@@ -328,7 +328,7 @@ export default function CompanyProfileExperience() {
     </div></section>
 
     <section className={styles.philosophy}><div className={styles.wrap}>
-      <div className={styles.quoteBlock} data-aos="fade-up"><Eyebrow>Our Philosophy</Eyebrow><h2>One Principle Has Remained Unchanged.</h2><blockquote>“Deliver the Best Quality Possible to the Customer.”</blockquote></div>
+      <div className={styles.quoteBlock} data-aos="fade-up"><Eyebrow>Our Philosophy</Eyebrow><h2>One Principle Has Remained Unchanged.</h2><blockquote>“Deliver the Best Quality to the Customer.”</blockquote></div>
       <div className={styles.valueGrid}>{values.map(([Icon, title, text], index) => <article key={title} data-aos="fade-up" data-aos-delay={index * 70}><Icon /><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
     </div></section>
 

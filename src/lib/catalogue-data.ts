@@ -42,6 +42,26 @@ const PRODUCT_ROWS: [string, string, boolean][] = [
 const PRODUCT_DESCRIPTION =
   "High-grade stainless steel with precision unfinished Kalvat beading — manufactured by SS Metals.";
 
+const UTENSIL_PRODUCT_IMAGES: Record<string, string> = {
+  "beer mug plain": "/products/utensils/Beer Mug Plain.jpg",
+  "bath mug": "/products/utensils/bath mug.jpg",
+  "big cutlery holder": "/products/utensils/BIG CUTLERY HOLDER.jpg",
+  "big catlari holder": "/products/utensils/BIG CUTLERY HOLDER.jpg",
+  "champagne bucket": "/products/utensils/Champagne Bucket.jpg",
+  "cutlery holder small": "/products/utensils/Cutlery Holder Small.jpg",
+  "inner bidding small pot": "/products/utensils/INNER BIDDING SMALL POT.jpg",
+  "ice bucket plain": "/products/utensils/ice bucket.jpg",
+  "ice bucket": "/products/utensils/ice bucket.jpg",
+  "jug set": "/products/utensils/jug set.jpg",
+  "kalvat pot medium": "/products/utensils/Kalvat Pot Medium.jpg",
+  "l.b inner bidding": "/products/utensils/L.B INNER BIDDING.jpg",
+  "mug sets": "/products/utensils/mug sets.jpg",
+  "taper mug": "/products/utensils/taper mug.jpg",
+  "water jug plain": "/products/utensils/water jug.jpg",
+  "water jug": "/products/utensils/water jug.jpg",
+  "wine cooler": "/products/utensils/Wine Cooler.jpg",
+};
+
 function productId(name: string, index: number) {
   return `p-${index}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
@@ -50,7 +70,7 @@ export const CATALOGUE_PRODUCTS: Product[] = PRODUCT_ROWS.map(([name, category, 
   id: productId(name, index),
   name,
   category,
-  image_url: null,
+  image_url: UTENSIL_PRODUCT_IMAGES[name.toLowerCase()] ?? null,
   description: PRODUCT_DESCRIPTION,
   specs: defaultProductSpecs(),
   popular,

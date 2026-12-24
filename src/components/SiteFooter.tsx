@@ -19,9 +19,9 @@ export default function SiteFooter() {
             />
           </Link>
           <p className="mt-3 text-xs sm:text-sm leading-relaxed text-steel-400">
-            Manufacturers of stainless steel unfinished (Kalvat) utensils, barwares, bathwares and
-            kitchenware. Stockiest of coils, circles, blanks, sheets and farma. Suppliers of
-            pipes, tubes, flanges, and industrial metals.
+            Building quality stainless steel products and supplying the materials industry
+            depends on. Trusted partnerships, reliable service and nearly four decades of
+            experience from Moradabad.
           </p>
         </div>
 

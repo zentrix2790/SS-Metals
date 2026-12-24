@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ExternalLink, MapPin } from "lucide-react";
+import { Building2, ExternalLink, Factory, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import ContactFormFromQuery from "@/components/ContactFormFromQuery";
 import { SITE, waLink } from "@/lib/site";
@@ -25,113 +25,106 @@ export default function ContactPage() {
         </div>
       </section>
       <section className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div data-aos="fade-right">
+        <div className="wrap grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
             <Suspense fallback={<ContactForm />}>
               <ContactFormFromQuery />
             </Suspense>
           </div>
-          <div>
-            <aside className="space-y-5 text-sm lg:sticky lg:top-24">
-              <div className="rounded border border-steel-200 bg-white p-5 shadow-xs" data-aos="fade-left" data-aos-delay="100">
-                <h2 className="font-display text-xl font-semibold">Office & Works</h2>
-                <div className="mt-3 space-y-3 text-steel-700">
-                  <div>
-                    <span className="font-semibold text-ink">Office:</span>
-                    <p className="mt-0.5 leading-relaxed">{SITE.officeAddress}</p>
-                  </div>
-                  <div className="pt-2 border-t border-steel-100">
-                    <span className="font-semibold text-ink">Works:</span>
-                    <p className="mt-0.5 leading-relaxed">{SITE.worksAddress}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="rounded border border-steel-200 bg-white p-5 shadow-xs" data-aos="fade-left" data-aos-delay="200">
-                <h2 className="font-display text-xl font-semibold">Call us</h2>
-                <p className="mt-2">
-                  <a className="text-brand hover:underline" href="tel:+919410480440">
-                    +91 9410480440
-                  </a>
-                </p>
-                
-                <p className="mt-2 text-steel-600">{SITE.proprietor}</p>
-                <p className="mt-3">
-                  <a className="text-brand hover:underline" href={`mailto:${SITE.email}`}>
-                    {SITE.email}
-                  </a>
-                </p>
-              </div>
-              <div data-aos="fade-left" data-aos-delay="300">
-                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
-                  Chat on WhatsApp
+          <aside aria-label="Contact information" className="min-w-0 overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-lg shadow-ink/5 lg:sticky lg:top-36">
+            <section className="border-b-4 border-brass bg-ink px-6 py-6 text-white">
+              <h2 className="font-display text-3xl font-semibold">Get in touch</h2>
+              <p className="mt-4 text-sm text-steel-200">{SITE.proprietor}</p>
+              <a href="tel:+919410480440" className="inline-flex min-h-11 items-center gap-3 rounded text-xl font-semibold tracking-tight hover:underline focus-visible:outline-brass">
+                <Phone aria-hidden="true" className="size-5 text-brass" />
+                +91 9410480440
+              </a>
+              <div className="border-t border-white/15 pt-1">
+                <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 max-w-full items-center gap-3 rounded text-sm text-steel-100 hover:underline focus-visible:outline-brass">
+                  <Mail aria-hidden="true" className="size-4 shrink-0 text-brass" />
+                  <span className="break-all">{SITE.email}</span>
                 </a>
               </div>
-            </aside>
-          </div>
+            </section>
+            <section className="px-6 py-6">
+              <h2 className="font-display text-2xl font-semibold text-ink">Office &amp; Works</h2>
+              <dl className="mt-4 divide-y divide-steel-200">
+                {[
+                  { label: "Office", address: SITE.officeAddress, Icon: Building2 },
+                  { label: "Works", address: SITE.worksAddress, Icon: Factory },
+                ].map(({ label, address, Icon }) => (
+                  <div key={label} className="grid grid-cols-[2.25rem_1fr] gap-x-3 py-4 first:pt-0 last:pb-0">
+                    <dt className="col-span-2 grid grid-cols-subgrid items-center font-semibold text-ink">
+                      <span className="grid size-9 place-items-center rounded-lg bg-brass-light text-brass-dark">
+                        <Icon aria-hidden="true" className="size-[18px]" />
+                      </span>
+                      {label}
+                    </dt>
+                    <dd className="col-start-2 text-sm leading-relaxed text-steel-700">{address}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <div className="border-t border-steel-200 bg-steel-50 p-4">
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full justify-start rounded-lg">
+                <MessageCircle aria-hidden="true" className="size-5" />
+                Chat on WhatsApp
+                <ExternalLink aria-hidden="true" className="ml-auto size-4" />
+              </a>
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Map Section - Right above Footer */}
-      <section className="border-t border-steel-200 bg-white py-12 sm:py-16 overflow-hidden">
+      <section aria-labelledby="visit-heading" className="border-t border-steel-200 bg-white py-12 sm:py-16">
         <div className="wrap">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6" data-aos="fade-up">
-            <div>
-              <span className="badge bg-brand-light text-brand mb-2 inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
-                Find Us On Google Maps
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-                Visit Our Works & Office
+          <div className="grid overflow-hidden rounded-2xl border border-steel-200 shadow-lg shadow-ink/10 lg:grid-cols-[minmax(18rem,1fr)_2fr]">
+            <div className="border-t-4 border-brass bg-ink px-6 py-7 text-white sm:p-8">
+              <h2 id="visit-heading" className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
+                Visit our works &amp; office
               </h2>
-              <div className="mt-2 space-y-1 text-sm text-steel-600 max-w-xl">
-                <p><strong className="text-ink font-semibold">Office:</strong> {SITE.officeAddress}</p>
-                <p><strong className="text-ink font-semibold">Works:</strong> {SITE.worksAddress}</p>
+              <div className="mt-6 divide-y divide-white/15">
+                {[
+                  { label: "Works", address: SITE.worksAddress, destination: "28.787674,78.7458092" },
+                  { label: "Office", address: SITE.officeAddress, destination: SITE.officeAddress },
+                ].map(({ label, address, destination }) => (
+                  <div key={label} className="py-4 first:pt-0 last:pb-0">
+                    <h3 className="font-display text-xl font-semibold">{label}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-steel-200">{address}</p>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-brass underline-offset-4 hover:underline focus-visible:outline-brass"
+                    >
+                      Directions to {label.toLowerCase()}
+                      <ExternalLink aria-hidden="true" className="size-3.5" />
+                    </a>
+                  </div>
+                ))}
               </div>
             </div>
-            <a
-              href={GOOGLE_MAPS_DIRECT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline gap-2 shrink-0 self-start sm:self-auto hover:bg-steel-50 transition"
-              title="Open SS METALS in Google Maps"
-            >
-              <span>Get Directions</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          </div>
-
-          <div
-            className="group relative overflow-hidden rounded-xl border border-steel-300 bg-steel-100 shadow-sm"
-            data-aos="fade-up"
-            data-aos-delay="100"
-          >
-            {/* Embedded Google Map */}
-            <iframe
-              src={MAP_EMBED_SRC}
-              title="SS METALS Location Map"
-              width="100%"
-              height="450"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block w-full h-[380px] sm:h-[460px] pointer-events-none transition-transform duration-300 group-hover:scale-[1.005]"
-            />
-
-            {/* Entire Map Clickable Overlay */}
-            <a
-              href={GOOGLE_MAPS_DIRECT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open SS METALS in Google Maps"
-              className="absolute inset-0 z-10 flex items-end justify-end p-4 sm:p-6 bg-transparent transition-all group-hover:bg-brand/5"
-            >
-              <span className="inline-flex items-center gap-2 rounded-lg bg-ink/90 backdrop-blur-sm px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition-transform duration-200 group-hover:scale-105 group-hover:bg-brand">
-                <MapPin className="h-4 w-4 text-amber-400" />
-                <span>Click to view full map & directions</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-              </span>
-            </a>
+            <figure className="flex min-w-0 flex-col bg-steel-50">
+              <iframe
+                src={MAP_EMBED_SRC}
+                title="Map showing the SS Metals works in Moradabad"
+                width="100%"
+                height="420"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-80 w-full flex-1 basis-auto border-0 lg:min-h-96"
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-x-4 border-t border-steel-200 bg-white px-5 py-1 text-sm">
+                <span className="inline-flex items-center gap-2 py-2 font-semibold text-ink">
+                  <MapPin aria-hidden="true" className="size-4 text-brass-dark" />
+                  Works · Moradabad
+                </span>
+                <a href={GOOGLE_MAPS_DIRECT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded text-brand hover:underline">
+                  Open in Google Maps <ExternalLink aria-hidden="true" className="size-3.5" />
+                </a>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -1,22 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-@theme inline {
-  --color-ink: #13202b;
+@theme static inline {
+  --color-ink: #12273a;
   --color-steel-50: #f4f6f7;
   --color-steel-100: #e8ecef;
   --color-steel-200: #d3dade;
   --color-steel-300: #b4bfc6;
   --color-steel-400: #8c9aa4;
-  --color-steel-500: #6f7f8a;
+  --color-steel-500: #576c7c;
   --color-steel-700: #3b4852;
   --color-steel-900: #1b2831;
-  --color-brand: #0b5f7a;
-  --color-brand-dark: #084a60;
-  --color-brand-light: #d9eef4;
-  --color-brass: #b8923a;
-  --color-brass-dark: #8f7029;
-  --color-brass-light: #f3e9cf;
+  --color-brand: #245b80;
+  --color-brand-dark: #173f5c;
+  --color-brand-light: #e0edf5;
+  --color-brass: #dfaa73;
+  --color-brass-dark: #824921;
+  --color-brass-light: #faebdb;
   --font-display: 'Barlow Condensed', var(--font-barlow), "Arial Narrow", sans-serif;
   --font-body: 'IBM Plex Sans', var(--font-ibm-plex), system-ui, sans-serif;
 }
@@ -77,6 +77,31 @@ h4 {
 
   .field {
     @apply w-full rounded border border-steel-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+
+  .enquiry-form > section {
+    @apply border-t border-steel-100 px-5 py-6 sm:px-8 sm:py-7;
+  }
+
+  .enquiry-heading {
+    @apply flex items-center gap-3 font-display text-2xl font-semibold text-ink;
+  }
+
+  .enquiry-heading svg {
+    @apply size-9 shrink-0 rounded-lg bg-brass-light p-2 text-brass-dark;
+  }
+
+  .enquiry-form .field {
+    @apply min-h-11 min-w-0 rounded-lg border-steel-300 bg-white text-base text-ink transition-colors hover:border-steel-500 focus:border-brand focus:ring-brand/25 sm:text-sm;
+  }
+
+  .enquiry-form .field:disabled,
+  .enquiry-form input:read-only {
+    @apply border-steel-200 bg-steel-100 text-steel-700;
+  }
+
+  .enquiry-form button:disabled {
+    @apply cursor-not-allowed bg-steel-200 text-steel-700;
   }
 
   .label {

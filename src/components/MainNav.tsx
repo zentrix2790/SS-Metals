@@ -4,26 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
-import { NavMenuDropdown } from "@/components/nav/NavMenuDropdown";
-import { PRODUCT_CATEGORIES } from "@/lib/catalogue-data";
+import { Menu, Phone, X } from "lucide-react";
 import { NAV, SITE } from "@/lib/site";
-import { supplierNavItems } from "@/lib/supplier-pages";
-
-const productMenuItems = PRODUCT_CATEGORIES.map((category) => ({
-  label: category,
-  href: `/products?category=${encodeURIComponent(category)}`,
-}));
-
-const supplierMenuItems = supplierNavItems.map((item) => ({
-  label: item.label,
-  href: `/supplier/${item.slug}`,
-}));
 
 function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [mobileExpandedSection, setMobileExpandedSection] = useState<"products" | "supplier" | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -44,13 +30,6 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
       };
     }
   }, [open]);
-
-  const toggleSection = (section: "products" | "supplier") => {
-    setMobileExpandedSection((curr) => (curr === section ? null : section));
-  };
-
-  const mobileProductsOpen = mobileExpandedSection === "products";
-  const mobileSupplierOpen = mobileExpandedSection === "supplier";
 
   const active = (href: string) => {
     if (href === "/") return path === "/";
@@ -101,20 +80,20 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
               {n.label}
             </Link>
           ))}
-          <NavMenuDropdown
-            label="Products"
-            allHref="/products"
-            allLabel="All products (catalogue)"
-            pathPrefix="/products"
-            items={productMenuItems}
-          />
-          <NavMenuDropdown
-            label="Supplier"
-            allHref="/supplier"
-            allLabel="All supplier lines"
-            pathPrefix="/supplier"
-            items={supplierMenuItems}
-          />
+          <Link
+            href="/products"
+            aria-current={isProductsActive ? "page" : undefined}
+            className={`rounded-lg px-2.5 py-1.5 text-[15px] font-semibold transition-all duration-150 xl:px-3.5 xl:py-2 ${isProductsActive ? "bg-brand-light text-brand-dark shadow-2xs" : "text-steel-700 hover:bg-steel-100/70 hover:text-brand"}`}
+          >
+            Utensils
+          </Link>
+          <Link
+            href="/supplier"
+            aria-current={isSupplierActive ? "page" : undefined}
+            className={`rounded-lg px-2.5 py-1.5 text-[15px] font-semibold transition-all duration-150 xl:px-3.5 xl:py-2 ${isSupplierActive ? "bg-brand-light text-brand-dark shadow-2xs" : "text-steel-700 hover:bg-steel-100/70 hover:text-brand"}`}
+          >
+            Supplier
+          </Link>
           {NAV.slice(2).map((n) => (
             <Link
               key={`${n.label}-${n.href}`}
@@ -203,97 +182,23 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
                 </Link>
               ))}
 
-              {/* 3. Products Accordion Dropdown */}
-              <div className="border-b border-steel-100">
-                <button
-                  type="button"
-                  onClick={() => toggleSection("products")}
-                  aria-expanded={mobileProductsOpen}
-                  className={`flex w-full items-center justify-between py-3 text-base font-medium transition-colors ${isProductsActive ? "font-semibold text-brand" : "text-steel-800 hover:text-brand"
-                    }`}
-                >
-                  <span>Products</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-steel-500 transition-transform duration-200 ${mobileProductsOpen ? "rotate-180 text-brand" : ""
-                      }`}
-                  />
-                </button>
+              <Link
+                href="/products"
+                onClick={() => setOpen(false)}
+                aria-current={isProductsActive ? "page" : undefined}
+                className={`border-b border-steel-100 py-3 text-base font-medium transition-colors ${isProductsActive ? "font-semibold text-brand" : "text-steel-800 hover:text-brand"}`}
+              >
+                Utensils
+              </Link>
 
-                {mobileProductsOpen ? (
-                  <div className="mb-2.5 rounded-lg border-l-2 border-brand/40 bg-steel-50/70 p-2 pl-3">
-                    <Link
-                      href="/products"
-                      className={`block rounded-md px-3 py-2 text-sm font-semibold transition-colors ${path === "/products"
-                          ? "bg-brand/10 text-brand"
-                          : "text-steel-900 hover:bg-white hover:text-brand"
-                        }`}
-                      onClick={() => setOpen(false)}
-                    >
-                      All products (catalogue)
-                    </Link>
-                    <div className="my-1 border-t border-steel-200/60" />
-                    {productMenuItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`block rounded-md px-3 py-2 text-sm transition-colors ${path === item.href
-                            ? "bg-brand/10 font-medium text-brand"
-                            : "text-steel-700 hover:bg-white hover:text-brand"
-                          }`}
-                        onClick={() => setOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-
-              {/* 4. Supplier Accordion Dropdown */}
-              <div className="border-b border-steel-100">
-                <button
-                  type="button"
-                  onClick={() => toggleSection("supplier")}
-                  aria-expanded={mobileSupplierOpen}
-                  className={`flex w-full items-center justify-between py-3 text-base font-medium transition-colors ${isSupplierActive ? "font-semibold text-brand" : "text-steel-800 hover:text-brand"
-                    }`}
-                >
-                  <span>Supplier</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-steel-500 transition-transform duration-200 ${mobileSupplierOpen ? "rotate-180 text-brand" : ""
-                      }`}
-                  />
-                </button>
-
-                {mobileSupplierOpen ? (
-                  <div className="mb-2.5 rounded-lg border-l-2 border-brand/40 bg-steel-50/70 p-2 pl-3">
-                    <Link
-                      href="/supplier"
-                      className={`block rounded-md px-3 py-2 text-sm font-semibold transition-colors ${path === "/supplier"
-                          ? "bg-brand/10 text-brand"
-                          : "text-steel-900 hover:bg-white hover:text-brand"
-                        }`}
-                      onClick={() => setOpen(false)}
-                    >
-                      All supplier lines
-                    </Link>
-                    <div className="my-1 border-t border-steel-200/60" />
-                    {supplierMenuItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`block rounded-md px-3 py-2 text-sm transition-colors ${path === item.href
-                            ? "bg-brand/10 font-medium text-brand"
-                            : "text-steel-700 hover:bg-white hover:text-brand"
-                          }`}
-                        onClick={() => setOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+              <Link
+                href="/supplier"
+                onClick={() => setOpen(false)}
+                aria-current={isSupplierActive ? "page" : undefined}
+                className={`border-b border-steel-100 py-3 text-base font-medium transition-colors ${isSupplierActive ? "font-semibold text-brand" : "text-steel-800 hover:text-brand"}`}
+              >
+                Supplier
+              </Link>
 
               {/* 5. Urgent Requirement, Infrastructure, Contact */}
               {NAV.slice(2).map((n) => (

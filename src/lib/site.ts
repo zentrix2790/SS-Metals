@@ -14,7 +14,7 @@ export const SITE = {
   address:
     "Office: Chitraguptnagar, Shivpuri, Moradabad-244001 (U.P.) INDIA | Works: Virpur Industrial Area, Sambhal Road, Moradabad-244301 (U.P.) INDIA",
   addressShort: "Chitraguptnagar, Shivpuri, Moradabad",
-  whatsapp: "919412236335",
+  whatsapp: "919410480440",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3001"),
@@ -37,8 +37,8 @@ export const SUPPLIED_LINES = [
 
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/contact?type=urgent", label: "Urgent Requirement" },
   { href: "/infrastructure", label: "Infrastructure" },
+  { href: "/contact?type=urgent", label: "Urgent Requirement" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -53,7 +53,7 @@ export const STATS = [
 
 export const INFRA = [
   {
-    src: "/about/ss-metals-showcase.png",
+    src: "/about/plant-overview.jpg",
     caption: "Plant overview — Moradabad",
   },
   {

@@ -52,6 +52,7 @@ const quoteDetails: Record<string, string> = {
 const UTENSIL_PRODUCT_IMAGES: Record<string, string> = {
   "beer mug plain": "/products/utensils/Beer Mug Plain.jpg",
   "bath mug": "/products/utensils/bath mug.jpg",
+  "bath bucket": "/products/utensils/balti.jpg",
   "big cutlery holder": "/products/utensils/BIG CUTLERY HOLDER.jpg",
   "big catlari holder": "/products/utensils/BIG CUTLERY HOLDER.jpg",
   "champagne bucket": "/products/utensils/Champagne Bucket.jpg",
@@ -68,6 +69,7 @@ const UTENSIL_PRODUCT_IMAGES: Record<string, string> = {
   "mug sets": "/products/utensils/mug sets.jpg",
   "taper mug": "/products/utensils/taper mug.jpg",
   "straight mug": "/products/utensils/Straight Mug.jpg",
+  "tapers": "/products/utensils/tapers.jpg",
   "water jug plain": "/products/utensils/water jug.jpg",
   "water jug": "/products/utensils/water jug.jpg",
   "wine cooler": "/products/utensils/Wine Cooler.jpg",

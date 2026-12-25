@@ -55,7 +55,19 @@ export function isProductionDeployment() {
  * SS-Flow origin for server-side proxy (/api/enquiries → SS-Flow).
  * Local dev defaults to port 3000; on Vercel/production SS_FLOW_API_URL is required.
  */
-export function ssFlowApiBase(): string {
+export function ssFlowApiBase(request: Request): string {
+  const base = configuredBase();
+  const host = (url: URL) => {
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+    return local ? "localhost:" + url.port : url.host;
+  };
+  if (host(new URL(base)) === host(new URL(request.url))) {
+    throw new Error("SS_FLOW_API_URL points to the marketing site.");
+  }
+  return base;
+}
+
+function configuredBase(): string {
   const fromEnv =
     process.env.SS_FLOW_API_URL?.trim() ||
     process.env.SS_FLOW_INTERNAL_URL?.trim() ||

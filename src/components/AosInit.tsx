@@ -13,9 +13,9 @@ export default function AosInit() {
     // Wait until React has completely finished hydration across all trees
     const runInit = () => {
       AOS.init({
-        duration: 700,
+        duration: 450,
         easing: "ease-out-cubic",
-        once: false,
+        once: true,
         offset: 50,
         delay: 50,
       });
@@ -52,7 +52,7 @@ export default function AosInit() {
     let timerId: ReturnType<typeof setTimeout> | undefined;
 
     const runRefresh = () => {
-      AOS.refresh();
+      AOS.refreshHard();
     };
 
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {

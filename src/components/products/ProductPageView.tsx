@@ -48,17 +48,17 @@ export function ProductPageView({ product }: ProductPageViewProps) {
               availability and pricing.
             </p>
             <Link
-              href="/contact"
-              className="mt-5 inline-flex rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-800"
+              href={`/contact?product=${encodeURIComponent(product.name)}`}
+              className="btn btn-primary mt-5"
             >
               Contact sales
             </Link>
             <Link
-              href="/"
+              href="/products"
               className="mt-4 flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to home
+              Back to products
             </Link>
           </div>
         </div>

@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
+
 import {
   ClipboardList,
   Factory,
   ShieldCheck,
   PackageCheck,
   Truck,
+  Play, Pause,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -52,22 +53,9 @@ export const PROCESS_STEPS = [
 ];
 
 export default function ProcessCarousel() {
-  const autoplay = useRef(
-    Autoplay({
-      delay: 3200,
-      stopOnMouseEnter: true,
-      stopOnInteraction: false,
-    })
-  );
-
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      align: "start",
-      loop: true,
-    },
-    [autoplay.current]
-  );
-
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const scrollPrev = useCallback(() => {
@@ -92,20 +80,22 @@ export default function ProcessCarousel() {
 
   useEffect(() => {
     if (!emblaApi) return;
-    onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
   }, [emblaApi, onSelect]);
 
-  const handleMouseEnter = useCallback(() => {
-    const auto = emblaApi?.plugins()?.autoplay;
-    if (auto) auto.stop();
-  }, [emblaApi]);
-
-  const handleMouseLeave = useCallback(() => {
-    const auto = emblaApi?.plugins()?.autoplay;
-    if (auto) auto.play();
-  }, [emblaApi]);
+  useEffect(() => {
+    if (!emblaApi || paused || hovered) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = window.setInterval(() => {
+      if (!motion.matches && !document.hidden) emblaApi.scrollNext();
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [emblaApi, paused, hovered, selectedIndex]);
 
   return (
     <div className="w-full">
@@ -125,10 +115,9 @@ export default function ProcessCarousel() {
         ref={emblaRef}
         data-aos="fade-up"
         data-aos-delay="100"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onTouchStart={handleMouseEnter}
-        onTouchEnd={handleMouseLeave}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onTouchStart={() => setPaused(true)}
       >
         <div className="flex -ml-4 sm:-ml-6 py-2">
           {PROCESS_STEPS.map((s, idx) => {
@@ -179,9 +168,9 @@ export default function ProcessCarousel() {
       </div>
 
       {/* Centered Navigation Controls and Pagination Dots */}
-      <div className="flex items-center justify-center gap-4 mt-8">
+      <div className="flex items-center justify-center gap-2 sm:gap-4 mt-8">
         <button
-          onClick={scrollPrev}
+          onFocus={() => setPaused(true)} onClick={scrollPrev}
           aria-label="Previous step"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-steel-300 bg-white text-ink transition-colors hover:border-brand hover:text-brand cursor-pointer shadow-2xs active:scale-95"
         >
@@ -192,7 +181,8 @@ export default function ProcessCarousel() {
           {PROCESS_STEPS.map((_, index) => (
             <button
               key={index}
-              onClick={() => scrollTo(index)}
+              onFocus={() => setPaused(true)} onClick={() => scrollTo(index)}
+              aria-current={index === selectedIndex ? "step" : undefined}
               aria-label={`Go to slide ${index + 1}`}
               className={`h-2 rounded-full transition-all cursor-pointer ${
                 index === selectedIndex
@@ -204,11 +194,19 @@ export default function ProcessCarousel() {
         </div>
 
         <button
-          onClick={scrollNext}
+          onFocus={() => setPaused(true)} onClick={scrollNext}
           aria-label="Next step"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-steel-300 bg-white text-ink transition-colors hover:border-brand hover:text-brand cursor-pointer shadow-2xs active:scale-95"
         >
           <ChevronRight className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          className="grid size-10 place-items-center rounded-full border border-steel-300 bg-white hover:bg-steel-100 motion-reduce:hidden"
+          aria-label={paused ? "Resume slides" : "Pause slides"}
+          onClick={() => setPaused(value => !value)}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
       </div>
     </div>

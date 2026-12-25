@@ -8,7 +8,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ cate
   const q = (incoming.get("q") ?? "").trim().slice(0, 80);
   const page = incoming.get("page") ?? "1";
   try {
-    const base = ssFlowApiBase().replace(/\/$/, "");
+    const base = ssFlowApiBase(request);
     const query = new URLSearchParams({ page, ...(q ? { q } : {}) });
     const upstream = await fetch(`${base}/api/public/v1/enquiries/catalog/categories/${categoryId}/products?${query}`, {
       cache: "no-store",

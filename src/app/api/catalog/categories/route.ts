@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { isProductionDeployment, ssFlowApiBase } from "@/lib/ss-flow-enquiry";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const base = ssFlowApiBase().replace(/\/$/, "");
+    const base = ssFlowApiBase(request);
     const upstream = await fetch(`${base}/api/public/v1/enquiries/catalog/categories`, {
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),

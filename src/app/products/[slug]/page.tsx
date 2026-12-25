@@ -25,7 +25,7 @@ export async function generateMetadata({
   }
   const product = productPages[slug];
   return {
-    title: `${product.name} | SS Metals`,
+    title: product.name,
     description: product.bannerSubtitle,
   };
 }

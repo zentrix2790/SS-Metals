@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+
 
 type CardItem = {
   title: string;
@@ -28,16 +28,7 @@ export function ExpandableProductCards({ items }: ExpandableProductCardsProps) {
               expanded ? "sm:col-span-2 ring-2 ring-amber-600/30" : ""
             }`}
           >
-            <div
-              className={`grid gap-0 ${expanded ? "lg:grid-cols-2" : "grid-cols-1"}`}
-            >
-              <ImagePlaceholder
-                aspect={expanded ? "video" : "square"}
-                className={`rounded-none border-0 border-b border-dashed border-slate-200 lg:border-b-0 ${
-                  expanded ? "lg:border-r lg:border-dashed" : ""
-                }`}
-                label={item.title}
-              />
+            <div className="border-t-2 border-brass">
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-lg font-semibold text-slate-900">
                   {item.title}

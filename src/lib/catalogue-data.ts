@@ -39,8 +39,15 @@ const PRODUCT_ROWS: [string, string, boolean][] = [
   ["Bath Mug", "Barware & Bathware", false],
 ];
 
-const PRODUCT_DESCRIPTION =
-  "High-grade stainless steel with precision unfinished Kalvat beading — manufactured by SS Metals.";
+// Request dimensions from the buyer instead of implying a fixed capacity or grade.
+const quoteDetails: Record<string, string> = {
+  "Tapers & Mugs": "rim diameter, base diameter and height",
+  "Water Jugs": "capacity, height and handle requirements",
+  "Kalvat Pots": "diameter, depth and wall thickness",
+  "Cutlery Holders": "opening size, height and base design",
+  "Ice Buckets & Chillers": "capacity, diameter and insulation requirements",
+  "Barware & Bathware": "capacity, dimensions and intended use",
+};
 
 const UTENSIL_PRODUCT_IMAGES: Record<string, string> = {
   "beer mug plain": "/products/utensils/Beer Mug Plain.jpg",
@@ -71,8 +78,8 @@ export const CATALOGUE_PRODUCTS: Product[] = PRODUCT_ROWS.map(([name, category, 
   name,
   category,
   image_url: UTENSIL_PRODUCT_IMAGES[name.toLowerCase()] ?? null,
-  description: PRODUCT_DESCRIPTION,
-  specs: defaultProductSpecs(),
+  description: `For a ${name.toLowerCase()} quote, share the ${quoteDetails[category]} along with the order quantity.`,
+  specs: defaultProductSpecs({ Range: category }),
   popular,
 }));
 

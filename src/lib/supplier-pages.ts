@@ -44,7 +44,7 @@ const supplierMap: Record<SupplierSlug, ProductPageContent> = {
 };
 
 export function isSupplierSlug(value: string): value is SupplierSlug {
-  return value in supplierMap;
+  return Object.prototype.hasOwnProperty.call(supplierMap, value);
 }
 
 export function getSupplierSlugs(): SupplierSlug[] {

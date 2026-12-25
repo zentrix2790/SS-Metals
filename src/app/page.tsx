@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className="grid min-h-[520px] lg:grid-cols-[48%_52%]">
           <div className="flex items-center bg-[repeating-linear-gradient(130deg,transparent_0,transparent_22px,rgba(219,234,246,0.055)_23px,transparent_24px)] px-6 py-12 sm:px-12 lg:px-[clamp(3rem,7vw,9rem)]" data-aos="fade-right">
             <div>
-            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.8rem,4.25vw,4.65rem)] font-bold leading-[0.94] tracking-tight text-white">Built on Trust.<span className="block text-brass">Evolved through Manufacturing.</span></h1>
+            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,9vw,2.8rem)] lg:text-[clamp(2.5rem,4.1vw,4.65rem)] wrap-anywhere font-bold leading-[0.94] tracking-tight text-white">Built on Trust.<span className="block text-brass">Evolved through Manufacturing.</span></h1>
             <p className="mt-5 max-w-xl text-[0.96rem] leading-relaxed text-steel-200">
               From stainless steel trading to modern bulk processing, SS Metals has evolved through industry experience, customer trust, and a constant focus on quality.
             </p>
@@ -40,10 +40,10 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative min-h-[360px] lg:min-h-[520px]" data-aos="fade-left">
-            <SmartImage src="/images/company-profile/hero-steel-coils-generated.png" alt="Stainless-steel processing facility" className="h-full min-h-[360px] w-full object-cover lg:min-h-[520px]" />
+            <SmartImage priority sizes="(min-width: 1024px) 52vw, 100vw" src="/images/company-profile/hero-steel-coils-generated.png" alt="Stainless-steel processing facility" className="h-full min-h-[360px] w-full object-cover lg:min-h-[520px]" />
             <div className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-ink/85 to-transparent" />
             <div
-              className="absolute z-10 -bottom-5 left-[14%] flex items-center gap-3 rounded-[10px] border border-white/80 bg-white/95 px-[18px] py-3.5 shadow-[0_16px_36px_rgba(7,31,43,0.18),0_4px_12px_rgba(7,31,43,0.08)] backdrop-blur-sm"
+              className="absolute z-10 -bottom-5 left-4 right-4 sm:right-auto sm:left-[14%] flex items-center gap-3 rounded-[10px] border border-white/80 bg-white/95 px-[18px] py-3.5 shadow-[0_16px_36px_rgba(7,31,43,0.18),0_4px_12px_rgba(7,31,43,0.08)] backdrop-blur-sm"
               data-aos="fade-up"
               data-aos-delay="280"
             >

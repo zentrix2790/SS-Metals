@@ -6,7 +6,7 @@ import { supplierNavItems } from "@/lib/supplier-pages";
 export default function SiteFooter() {
   return (
     <footer className="bg-ink text-steel-300 overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 grid grid-cols-2 gap-x-6 gap-y-8 py-12 lg:grid-cols-5 lg:gap-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 grid grid-cols-2 gap-x-6 gap-y-8 pt-12 pb-16 lg:grid-cols-5 lg:gap-8">
         {/* 1. Logo & Bio (Full width on mobile, 1 col on desktop) */}
         <div className="col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="50" suppressHydrationWarning>
           <Link href="/" className="mb-4 inline-block rounded-full overflow-hidden transition-opacity hover:opacity-95">
@@ -36,6 +36,8 @@ export default function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li><Link href="/products" className="hover:text-white">Products</Link></li>
+            <li><Link href="/supplier" className="hover:text-white">Supplier</Link></li>
             <li>
               <Link href="/faq" className="hover:text-white transition-colors">
                 FAQs
@@ -104,7 +106,8 @@ export default function SiteFooter() {
           </Link>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-steel-400">
+      <div className="border-t border-white/10 px-4 pt-4 pb-20 text-center text-xs text-steel-400">
+        <a className="mb-3 block font-semibold text-white hover:underline" href="#top">Back to top</a>
         © 2026 {SITE.name}. All rights reserved. Moradabad, India.
       </div>
     </footer>

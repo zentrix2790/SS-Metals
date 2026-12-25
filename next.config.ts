@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: { formats: ["image/avif", "image/webp"] },
   devIndicators: false,
   async redirects() {
     return [
-      { source: "/about", destination: "/company-profile", permanent: true },
       { source: "/industries", destination: "/products", permanent: false },
       { source: "/quality", destination: "/infrastructure", permanent: false },
       { source: "/ready-stock", destination: "/contact", permanent: false },

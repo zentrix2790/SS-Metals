@@ -15,10 +15,10 @@ export function SupplierLinePage({ product }: SupplierLinePageProps) {
           <h1 className="h-page mt-2">{product.bannerTitle}</h1>
           <p className="mt-4 max-w-2xl text-lg text-steel-200">{product.bannerSubtitle}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-brass">
+            <Link href={`/contact?product=${encodeURIComponent(product.name)}`} className="btn btn-brass">
               Request quote
             </Link>
-            <Link href="/contact?type=urgent" className="btn btn-dark-outline">
+            <Link href={`/contact?type=urgent&product=${encodeURIComponent(product.name)}`} className="btn btn-dark-outline">
               Check Urgent Requirement
             </Link>
           </div>
@@ -52,7 +52,7 @@ export function SupplierLinePage({ product }: SupplierLinePageProps) {
             >
               WhatsApp enquiry
             </a>
-            <Link href="/contact" className="btn btn-outline mt-2 w-full">
+            <Link href={`/contact?product=${encodeURIComponent(product.name)}`} className="btn btn-outline mt-2 w-full">
               Contact form
             </Link>
           </aside>

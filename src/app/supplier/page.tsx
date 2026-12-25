@@ -86,7 +86,7 @@ export default function SupplierIndexPage() {
         </div>
       </section>
 
-      <section id="supply-lines" className="section scroll-mt-28 bg-steel-50">
+      <section id="supply-lines" className="section bg-steel-50">
         <div className="wrap">
           <header className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
             <div>

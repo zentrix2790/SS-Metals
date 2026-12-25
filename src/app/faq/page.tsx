@@ -5,7 +5,7 @@ import FaqSection from "@/components/FaqSection";
 import { SITE, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQs (FAQ) | SS Metals",
+  title: "Frequently asked questions",
   description:
     "Find answers to FAQs about stainless steel grades, custom Kalvat utensils, Urgent Requirement stock, MTC certification, and placing orders with SS Metals Moradabad.",
 };

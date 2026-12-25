@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ImagePreview from "@/components/ImagePreview";
 import { ArrowDown, ArrowRight, ClipboardCheck, Factory, MapPin, PackageCheck, Settings2 } from "lucide-react";
 import SmartImage from "@/components/SmartImage";
 import { INFRA, SITE } from "@/lib/site";
@@ -20,7 +21,7 @@ export default function InfrastructurePage() {
   return (
     <>
       <section className="relative isolate min-h-[400px] overflow-hidden bg-ink text-white sm:min-h-[450px] lg:min-h-[490px]">
-        <SmartImage src="/about/plant-overview.jpg" alt="Stainless steel production facility" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <SmartImage priority sizes="100vw" src="/about/plant-overview.jpg" alt="Stainless steel production facility" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-transparent to-ink/20" />
         <div className="wrap flex min-h-[400px] items-center py-10 sm:min-h-[450px] sm:py-12 lg:min-h-[490px]">
@@ -69,7 +70,7 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      <section id="facility-gallery" className="section scroll-mt-28 bg-steel-50">
+      <section id="facility-gallery" className="section bg-steel-50">
         <div className="wrap">
           <header className="mb-8 flex flex-col gap-5 border-b border-steel-200 pb-7 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
             <div className="max-w-2xl">
@@ -88,6 +89,7 @@ export default function InfrastructurePage() {
                   <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-ink/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                     {index === 0 ? "Plant overview" : "Materials"}
                   </span>
+                  <ImagePreview src={image.src} label={image.caption} />
                 </div>
                 <figcaption className="min-h-[5.25rem] border-t-2 border-brass px-4 py-4 sm:px-5">
                   <h3 className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">{image.caption}</h3>

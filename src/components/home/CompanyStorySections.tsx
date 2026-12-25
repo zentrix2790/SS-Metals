@@ -52,7 +52,7 @@ export default function CompanyStorySections({ section = "all" }: { section?: "s
           </div>
           <div className={styles.leaderGrid}>
             {leaders.map(([initials, name, role, note], index) => <article key={name} data-aos="fade-up" data-aos-delay={index * 80} className={styles.leaderCard}>
-              <div className={styles.leaderMedia}><div className={styles.leaderPlaceholder} aria-hidden="true" /></div>
+              <div className={styles.leaderMedia}><div className={styles.leaderPlaceholder} aria-hidden="true"><span>{initials}</span></div></div>
               <div className={styles.leaderCopy}><h3>{name}</h3><p className={styles.role}>{role}</p>{note && <span className={styles.joined}>{note}</span>}</div>
             </article>)}
           </div>

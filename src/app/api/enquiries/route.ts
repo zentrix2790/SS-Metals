@@ -26,25 +26,6 @@ function upstreamErrorMessage(cause: unknown): string {
   return "Could not reach SS-Flow. Start the desk app (npm run dev in the SS-Flow folder on port 3000), then try again.";
 }
 
-function deskApiBase(request: Request) {
-  const base = ssFlowApiBase();
-  const reqHost = new URL(request.url).host;
-  let up: URL;
-  try {
-    up = new URL(base);
-  } catch {
-    throw new Error("Invalid SS_FLOW_API_URL");
-  }
-  if (up.host === reqHost) {
-    throw new Error(
-      isProductionDeployment()
-        ? "SS_FLOW_API_URL must point to your SS-Flow deployment (e.g. https://ss-flow-opal.vercel.app), not this website's URL."
-        : "SS_FLOW_API_URL points at the marketing site. Run SS-Flow on port 3000 (npm run dev) and the website on 3001 (npm run dev:website).",
-    );
-  }
-  return base.replace(/\/$/, "");
-}
-
 async function forwardToSsFlow(request: Request, body: SiteEnquiryInput) {
   const payload = toSsFlowEnquiryBody(body);
   if (payload.customerName.length < 2) {
@@ -58,7 +39,7 @@ async function forwardToSsFlow(request: Request, body: SiteEnquiryInput) {
     request.headers.get("idempotency-key") ??
     `web-${payload.phone.replace(/\D/g, "").slice(-10)}-${Date.now()}`;
 
-  const base = deskApiBase(request);
+  const base = ssFlowApiBase(request);
   let upstream: Response;
   try {
     upstream = await fetch(`${base}/api/public/v1/enquiries`, {
@@ -106,7 +87,7 @@ export async function POST(request: Request) {
   try {
     return await forwardToSsFlow(request, body);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Misconfigured enquiry service.";
+    const message = isProductionDeployment() ? "Enquiries are temporarily unavailable. Please contact us directly." : upstreamErrorMessage(error);
     return NextResponse.json({ error: message }, { status: 503 });
   }
 }

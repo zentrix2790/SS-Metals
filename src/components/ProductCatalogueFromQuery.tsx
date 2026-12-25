@@ -11,10 +11,11 @@ export default function ProductCatalogueFromQuery({
 }) {
   const searchParams = useSearchParams();
   const raw = searchParams.get("category");
-  const initialCategory = raw ? decodeURIComponent(raw) : "All";
+  const initialCategory = raw || "All";
   return (
     <ProductCatalogue
       key={initialCategory}
+      initialQuery={searchParams.get("q") ?? ""}
       products={products}
       initialCategory={initialCategory}
     />

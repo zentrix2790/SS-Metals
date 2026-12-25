@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { CATALOGUE_PRODUCTS } from "@/lib/catalogue-data";
+import { supplierNavItems } from "@/lib/supplier-pages";
+import { waLink, SITE } from "@/lib/site";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Layers, Plus, Trash2, Truck, UserRound } from "lucide-react";
 import { submitSiteEnquiry } from "@/lib/ss-flow-enquiry";
 
@@ -51,18 +54,7 @@ function specificationValue(product: Product, key: string) {
   return product.specifications.find((spec) => spec.key === key)?.value ?? "";
 }
 
-function categoryDisplayLabel(name: string): string {
-  const normalized = name.trim().toLowerCase();
-  if (normalized.includes("trading")) {
-    return "Trading Products (Raw Materials)";
-  }
-  if (normalized.includes("manufactur")) {
-    return "Manufactured Products (Finished & Semi-Finished Utensils)";
-  }
-  return name;
-}
-
-export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: string }) {
+export default function ContactForm({ defaultProduct = "", urgent = false }: { defaultProduct?: string; urgent?: boolean }) {
   const [state, setState] = useState<"loading" | "ready" | "error" | "sending" | "done">("loading");
   const [error, setError] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
@@ -89,51 +81,55 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
     }, 2000);
   }
 
-  async function loadProducts() {
-    setState("loading");
+  const [interest, setInterest] = useState(defaultProduct);
+  const [requirements, setRequirements] = useState("");
+  const [reference, setReference] = useState("");
+  const [retry, setRetry] = useState(0);
+  const loadProducts = useCallback(async (signal: AbortSignal) => {
     try {
       const loaded: Product[] = [];
       let page = 1;
       for (;;) {
-        const response = await fetch(`/api/catalog/products?page=${page}`, { cache: "no-store" });
+        const response = await fetch(`/api/catalog/products?page=${page}`, { signal, cache: "no-store" });
         const result = await readResponse<{ products: Product[]; hasMore?: boolean }>(response);
         loaded.push(...(result.products ?? []));
         if (!result.hasMore) break;
         page += 1;
         if (page > 1000) throw new Error("The product catalog returned too many pages.");
       }
+      if (signal.aborted) return;
       setProducts(loaded);
       if (defaultProduct) {
         const needle = defaultProduct.trim().toLowerCase();
-        const matched = loaded.find((p) =>
-          p.id.toLowerCase() === needle ||
-          p.code.toLowerCase() === needle ||
-          p.name.toLowerCase() === needle ||
-          `${p.name} ${p.code}`.toLowerCase().includes(needle)
-        );
+        const matched = loaded.find(p => [p.id, p.code, p.name].some(value => value?.trim().toLowerCase() === needle));
         if (matched) {
-          setLines((current) => current.map((l, i) => i === 0 && !l.productId ? {
-            ...l,
+          const variants = loaded.filter(p => p.id === matched.id && p.productVariantId);
+          const variant = variants.length === 1 ? variants[0] : undefined;
+          setLines(current => current.map((line, i) => i === 0 && !line.productId ? {
+            ...line,
             categoryId: matched.category.id,
             parentProductId: matched.id,
             productId: matched.id,
-            productVariantId: matched.productVariantId ?? "",
-            selectedProduct: matched,
-            uom: matched.uom.code,
-            specifications: Object.fromEntries(matched.specifications.filter((s) => s.value).map((s) => [s.key, s.value])),
-          } : l));
+            productVariantId: variant?.productVariantId ?? "",
+            selectedProduct: variant,
+            uom: variant?.uom.code ?? "",
+            specifications: Object.fromEntries((variant?.specifications ?? []).filter(s => s.value).map(s => [s.key, s.value])),
+          } : line));
         }
       }
       setState("ready");
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Product options are temporarily unavailable.");
+    } catch {
+      if (signal.aborted) return;
+      setError("Product options are temporarily unavailable.");
       setState("error");
     }
-  }
+  }, [defaultProduct]);
 
   useEffect(() => {
-    void Promise.resolve().then(() => loadProducts());
-  }, []);
+    const controller = new AbortController();
+    void loadProducts(controller.signal);
+    return () => controller.abort();
+  }, [loadProducts, retry]);
 
   function updateLine(key: string, update: Partial<Line>) {
     setLines((current) => current.map((line) => line.key === key ? { ...line, ...update } : line));
@@ -184,7 +180,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
     setError("");
     for (const [index, line] of lines.entries()) {
       if (!line.categoryId) {
-        setError(`Please select what type of product you are looking for for item ${index + 1}.`);
+        setError(`Please select what type of product you are looking for in item ${index + 1}.`);
         setState("error");
         return;
       }
@@ -208,14 +204,14 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
     setState("sending");
     const form = new FormData(event.currentTarget);
     try {
-      await submitSiteEnquiry({
+      const result = await submitSiteEnquiry({
         name: String(form.get("name") ?? ""),
         company: String(form.get("company") ?? ""),
         phone: String(form.get("phone") ?? ""),
         email: String(form.get("email") ?? ""),
         address: String(form.get("address") ?? ""),
         requiredDeliveryDate: String(form.get("deliveryDate") ?? ""),
-        commercialRemarks: String(form.get("remarks") ?? ""),
+        commercialRemarks: [urgent && "Urgent requirement", form.get("remarks")].filter(Boolean).join("\n"),
         website: String(form.get("website") ?? ""),
         items: lines.map((line) => ({
           categoryId: line.categoryId,
@@ -229,6 +225,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
           notes: line.notes.trim() || undefined,
         })),
       });
+      if (result.reference && result.reference !== "received") setReference(result.reference);
       setState("done");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Something went wrong.");
@@ -241,16 +238,57 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
       <div className="rounded-2xl border-t-4 border-brass bg-ink p-8 text-white shadow-lg" role="status">
         <CheckCircle2 aria-hidden="true" className="mb-4 size-9 text-brass" />
         <h2 className="font-display text-3xl font-semibold">Enquiry received</h2>
+        {reference && <p className="mt-3">Reference {reference}</p>}
         <p className="mt-2 text-steel-200">Thank you. Our team will contact you shortly.</p>
         <p className="mt-4 text-sm">For urgent requests, call <a href="tel:+919410480440" className="text-brass underline">+91 9410480440</a>.</p>
       </div>
     );
   }
 
+  const heading = urgent ? "Urgent requirement" : "Request a quote";
+  const enquiry = [
+    `Hello SS Metals, I need ${urgent ? "an urgent quote" : "a quote"}${interest.trim() ? " for " + interest.trim() : ""}.`,
+    requirements.trim(),
+  ].filter(Boolean).join("\n");
+  if (!products.length) {
+    return (
+      <section className="rounded-2xl border border-steel-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-3xl font-semibold">{heading}</h2>
+        {defaultProduct && state === "loading" && <p className="mt-2 font-semibold wrap-anywhere text-brand">{defaultProduct}</p>}
+        {state === "loading" ? (
+          <div role="status" className="mt-5 space-y-3">
+            <p>Loading product options...</p>
+            <div className="h-11 animate-pulse rounded-lg bg-steel-100" />
+            <div className="h-11 animate-pulse rounded-lg bg-steel-100" />
+          </div>
+        ) : (
+          <div className="mt-4 text-steel-700">
+            <p role="alert">Online product selection is unavailable. Share the product, quantity and delivery location with our team directly.</p>
+            <label htmlFor="interest" className="label mt-5">Product or material</label>
+            <input className="field" id="interest" list="direct-products" placeholder="Type or choose a product" maxLength={120} value={interest} onChange={event => setInterest(event.target.value)} />
+            <datalist id="direct-products">
+              {CATALOGUE_PRODUCTS.map(p => <option key={p.id} value={p.name} />)}
+              {supplierNavItems.map(p => <option key={p.slug} value={p.label} />)}
+            </datalist>
+            <label htmlFor="requirements" className="label mt-4">Quantity, specifications and delivery location</label>
+            <textarea id="requirements" rows={3} className="field" maxLength={500} value={requirements} onChange={event => setRequirements(event.target.value)} />
+            <p className="mt-2 text-sm">Review and send your draft in WhatsApp or your email app.</p>
+            <button type="button" className="mt-3 font-semibold text-brand underline" onClick={() => { setState("loading"); setError(""); setRetry(n => n + 1); }}>Retry product selection</button>
+          </div>
+        )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a className="btn btn-primary" target="_blank" rel="noopener noreferrer" href={waLink(enquiry)}>WhatsApp enquiry</a>
+          <a className="btn btn-outline" href={`tel:+${SITE.whatsapp}`}>Call sales</a>
+          <a className="btn btn-outline" href={`mailto:${SITE.email}?subject=${encodeURIComponent(heading)}&body=${encodeURIComponent(enquiry)}`}>Email sales</a>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <form onSubmit={onSubmit} className="enquiry-form overflow-hidden rounded-2xl border border-steel-200 bg-white shadow-lg shadow-ink/5">
       <header className="border-b-4 border-brass bg-ink px-5 py-6 text-white sm:px-8">
-        <h2 className="font-display text-3xl font-semibold">Request a quote</h2>
+        <h2 className="font-display text-3xl font-semibold">{heading}</h2>
         <p className="mt-1 text-sm text-steel-200">Fields marked * are required.</p>
       </header>
       <section className="space-y-4" aria-labelledby="customer-details-heading">
@@ -271,52 +309,13 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
             <p className="mt-1 text-sm text-steel-500">Select the products and quantities you need.</p>
           </div>
         </div>
-        {state === "loading" && <p className="text-sm text-steel-500" role="status">Loading products…</p>}
-        {state === "error" && !products.length && <div className="flex items-center gap-3 rounded border border-amber-300 bg-amber-50 p-3 text-sm" role="alert"><span>{error || "Products could not be loaded."}</span><button type="button" className="font-semibold underline" onClick={() => void loadProducts()}>Retry</button></div>}
-        {state === "ready" && !products.length && <p className="text-sm text-steel-500">No products are available right now.</p>}
         <div className="space-y-4">
           {lines.map((line, index) => {
             const chosen = line.selectedProduct;
-            const categoryOptions = (() => {
-              const seen = new Set<string>();
-              const list: { id: string; name: string }[] = [];
-              for (const product of products) {
-                const norm = product.category.name.trim().toLowerCase();
-                const isTrading = norm.includes("trading") || norm.includes("steel") || norm.includes("raw");
-                const isMfg = norm.includes("manufactur") || norm.includes("semi") || norm.includes("utensil") || norm.includes("finished");
-                const kind = isTrading ? "trading" : isMfg ? "manufactured" : null;
-                if (kind && !seen.has(kind)) {
-                  seen.add(kind);
-                  list.push({
-                    id: product.category.id,
-                    name: kind === "trading"
-                      ? "Trading Products (Raw Materials)"
-                      : "Manufactured Products (Finished & Semi-Finished Utensils)",
-                  });
-                }
-              }
-              return list.sort((a) => (a.name.startsWith("Trading") ? -1 : 1));
-            })();
-            const chosenCat = categoryOptions.find((c) => c.id === line.categoryId);
-            const isTradingSelected = chosenCat?.name.startsWith("Trading");
-            const isMfgSelected = chosenCat?.name.startsWith("Manufactured");
-
-            const parentOptions = [...new Map(
-              products
-                .filter((product) => {
-                  if (!line.categoryId) return true;
-                  if (product.category.id === line.categoryId) return true;
-                  const prodNorm = product.category.name.trim().toLowerCase();
-                  if (isTradingSelected) {
-                    return prodNorm.includes("trading") || prodNorm.includes("steel") || prodNorm.includes("raw");
-                  }
-                  if (isMfgSelected) {
-                    return prodNorm.includes("manufactur") || prodNorm.includes("semi") || prodNorm.includes("utensil") || prodNorm.includes("finished");
-                  }
-                  return false;
-                })
-                .map((product) => [product.id, product])
-            ).values()];
+            const categoryOptions = [...new Map(products.map(p => [p.category.id, p.category])).values()];
+            const parentOptions = [...new Map(products
+              .filter(p => p.category.id === line.categoryId)
+              .map(p => [p.id, p])).values()];
             const variants = products.filter((product) => product.id === line.parentProductId && product.productVariantId);
             const standardSpecOrder = ["grade", "finish", "thickness", "width", "length", "diameter"];
             const specKeys = [...new Set(variants.flatMap((product) => product.specifications.filter((spec) => spec.value).map((spec) => spec.key)))].sort((a, b) => {
@@ -360,7 +359,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                       className="field"
                       required
                       value={line.categoryId}
-                      disabled={state !== "ready" || !categoryOptions.length}
+                      disabled={state === "sending" || !categoryOptions.length}
                       onChange={(event) => chooseCategory(line, event.target.value)}
                     >
                       <option value="">Select product type</option>
@@ -375,9 +374,10 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                     <label className="label" htmlFor={`product-${line.key}`}>Product *</label>
                     <select
                       id={`product-${line.key}`}
+                      required
                       className="field"
                       value={line.parentProductId}
-                      disabled={state !== "ready" || !line.categoryId}
+                      disabled={state === "sending" || !line.categoryId}
                       onChange={(event) => chooseProduct(line, event.target.value)}
                     >
                       <option value="">Choose a product</option>
@@ -393,7 +393,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                   ) : null}
                   {specKeys.map((key) => {
                     const meta = specMeta.get(key)!;
-                    const options = [...new Set(variants.filter((product) => specKeys.every((otherKey) => otherKey === key || !line.specifications[otherKey] || specificationValue(product, otherKey) === line.specifications[otherKey])).map((product) => specificationValue(product, key)).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+                    const options = [...new Set(variants.filter((product) => specKeys.slice(0, specKeys.indexOf(key)).every((otherKey) => !line.specifications[otherKey] || specificationValue(product, otherKey) === line.specifications[otherKey])).map((product) => specificationValue(product, key)).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
                     return (
                       <div key={key}>
                         <label className="label" htmlFor={`${key}-${line.key}`}>
@@ -404,7 +404,7 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
                           className="field"
                           value={line.specifications[key] ?? ""}
                           required={meta.required}
-                          disabled={!variants.length}
+                          disabled={state === "sending" || !variants.length}
                           onChange={(event) => chooseSpecification(line, variants, specKeys, key, event.target.value)}
                         >
                           <option value="">Select {meta.label.toLowerCase()}</option>
@@ -489,7 +489,12 @@ export default function ContactForm({ defaultProduct = "" }: { defaultProduct?: 
         <div className="grid gap-4 sm:grid-cols-2"><div><label className="label" htmlFor="deliveryDate">Required delivery date (optional)</label><input id="deliveryDate" name="deliveryDate" type="date" className="field" /></div><div className="sm:col-span-2"><label className="label" htmlFor="remarks">Commercial remarks (optional)</label><textarea id="remarks" name="remarks" className="field" rows={3} maxLength={1000} /></div></div></section>
       <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="space-y-3 border-t border-steel-200 bg-steel-50 px-5 py-5 sm:px-8">
-      {state === "error" && products.length > 0 && Boolean(error) && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
+      <ul className="space-y-1 text-sm text-steel-700" aria-label="Enquiry summary">
+        {lines.map(line => line.selectedProduct && (
+          <li key={line.key}>{line.selectedProduct.displayName || line.selectedProduct.name} &times; {line.quantity} {line.uom}</li>
+        ))}
+      </ul>
+      {state === "error" && products.length > 0 && Boolean(error) && <p className="text-sm font-medium text-red-700" role="alert">{error} <a className="underline" href={waLink(enquiry)} target="_blank" rel="noopener noreferrer">Contact sales on WhatsApp</a></p>}
       <button className="btn btn-primary w-full rounded-lg sm:w-auto" disabled={state === "sending" || state === "loading" || !products.length} type="submit">{state === "sending" ? "Sending…" : "Send enquiry"}<ArrowUpRight aria-hidden="true" className="size-4" /></button>
       </div>
     </form>

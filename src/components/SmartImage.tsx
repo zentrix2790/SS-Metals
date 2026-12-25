@@ -1,18 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 export default function SmartImage({
   src,
   alt,
   className = "",
+  sizes = "(min-width: 1280px) 320px, (min-width: 768px) 40vw, 100vw",
+  priority = false,
 }: {
   src?: string | null;
   alt: string;
   className?: string;
+  priority?: boolean;
+  sizes?: string;
 }) {
-  const [failed, setFailed] = useState(false);
-  if (!src || failed) {
+  const [failed, setFailed] = useState<string | null>(null);
+  if (!src || failed === src) {
     return (
       <div
         role="img"
@@ -34,12 +39,15 @@ export default function SmartImage({
     );
   }
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
+      width={1000}
+      height={1000}
+      sizes={sizes}
+      preload={priority}
+      unoptimized={!src.startsWith("/")}
       src={src}
       alt={alt}
-      loading="lazy"
-      onError={() => setFailed(true)}
+      onError={() => setFailed(src)}
       className={`object-cover ${className}`}
     />
   );

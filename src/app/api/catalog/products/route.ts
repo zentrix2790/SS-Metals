@@ -7,7 +7,7 @@ export async function GET(request: Request) {
     const query = new URLSearchParams({ page: incoming.get("page") ?? "1" });
     const search = (incoming.get("q") ?? "").trim().slice(0, 80);
     if (search) query.set("q", search);
-    const base = ssFlowApiBase().replace(/\/$/, "");
+    const base = ssFlowApiBase(request);
     const upstream = await fetch(`${base}/api/public/v1/enquiries/catalog/products?${query}`, {
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),

@@ -14,9 +14,11 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
   useEffect(() => {
     if (open) {
       const origOverflow = document.body.style.overflow;
-      const origTouchAction = document.body.style.touchAction;
+      const desktop = window.matchMedia("(min-width: 1024px)");
+      const closeMenu = () => setOpen(false);
+      desktop.addEventListener("change", closeMenu);
       document.body.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
+
 
       const handleKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") setOpen(false);
@@ -25,7 +27,7 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
 
       return () => {
         document.body.style.overflow = origOverflow;
-        document.body.style.touchAction = origTouchAction;
+        desktop.removeEventListener("change", closeMenu);
         window.removeEventListener("keydown", handleKey);
       };
     }
@@ -52,7 +54,7 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
 
   return (
     <div className="border-b border-steel-200 bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8 lg:py-3.5">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8 lg:py-2">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex shrink-0 items-center py-1" onClick={() => setOpen(false)}>
           <Image
@@ -61,7 +63,7 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
             width={160}
             height={160}
             priority
-            className="h-11 w-11 sm:h-13 sm:w-13 lg:h-16 lg:w-16 object-contain transition-transform duration-200 hover:scale-105"
+            className="h-11 w-11 sm:h-13 sm:w-13 lg:h-14 lg:w-14 object-contain transition-transform duration-200 hover:scale-105"
           />
         </Link>
 
@@ -123,9 +125,9 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
         {/* Mobile menu 3-bar icon button */}
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-steel-300 bg-white text-steel-700 transition hover:bg-steel-50 hover:text-brand focus:outline-hidden lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-steel-300 bg-white text-steel-700 transition hover:bg-steel-50 hover:text-brand focus-visible:outline-brand lg:hidden"
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls={open ? "mobile-nav" : undefined}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
@@ -144,21 +146,12 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
 
           <nav
             id="mobile-nav"
-            className="relative z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-steel-200 bg-white shadow-xl touch-pan-y lg:hidden"
+            className="z-40 absolute inset-x-0 top-full max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain border-t border-steel-200 bg-white shadow-xl touch-pan-y lg:hidden"
             aria-label="Mobile"
           >
             <div className="mx-auto flex w-full max-w-[1440px] flex-col px-4 py-3 pb-12 sm:px-6">
-              {/* Mobile Drawer Top Header: Logo & Cut/Close Button */}
               <div className="flex items-center justify-between border-b border-steel-200 pb-3 pt-1">
-                <Link href="/" onClick={() => setOpen(false)} className="flex items-center">
-                  <Image
-                    src="/ss-metals-logo-new.png"
-                    alt={`${SITE.name} Logo`}
-                    width={96}
-                    height={96}
-                    className="h-8 w-8 object-contain"
-                  />
-                </Link>
+                <span className="font-semibold text-ink">Menu</span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}

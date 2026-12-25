@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { productNavItems } from "@/lib/product-pages";
 import { Suspense } from "react";
 import { ArrowDown, Boxes, Sparkles } from "lucide-react";
 import ProductCatalogue from "@/components/ProductCatalogue";
@@ -28,7 +30,7 @@ export default function ProductsPage() {
         </div>
         <div aria-hidden="true" className="h-1 bg-gradient-to-r from-brand via-brass to-brand" />
       </section>
-      <section id="catalogue" className="section scroll-mt-28 overflow-hidden bg-steel-50">
+      <section id="catalogue" className="section overflow-hidden bg-steel-50">
         <div className="wrap" data-aos="fade-up">
           <div className="mb-7 flex items-center gap-3 border-b border-steel-200 pb-5">
             <span className="grid size-11 place-items-center rounded-xl bg-brass-light text-brass-dark"><Boxes aria-hidden="true" className="size-5" /></span>
@@ -40,6 +42,14 @@ export default function ProductsPage() {
           <Suspense fallback={<ProductCatalogue products={products} initialCategory="All" />}>
             <ProductCatalogueFromQuery products={products} />
           </Suspense>
+          <nav aria-label="Product guides" className="mt-10 border-t border-steel-200 pt-6">
+            <h2 className="text-xl font-semibold">Product guides</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {productNavItems.map(item => (
+                <Link key={item.slug} href={`/products/${item.slug}`} className="btn btn-outline">{item.label}</Link>
+              ))}
+            </div>
+          </nav>
         </div>
       </section>
     </>

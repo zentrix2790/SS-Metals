@@ -707,7 +707,7 @@ export const productPages: Record<ProductSlug, ProductPageContent> = {
 };
 
 export function isProductSlug(value: string): value is ProductSlug {
-  return value in productPages;
+  return Object.prototype.hasOwnProperty.call(productPages, value);
 }
 
 export function getProductSlugs(): ProductSlug[] {

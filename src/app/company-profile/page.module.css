@@ -58,11 +58,11 @@
   transform:translateY(27px);
 }
 
-/* Compact, proportional portrait image frame */
+/* Keep the same card treatment and give the image area more vertical room. */
 .leaderMedia{
   position:relative;
   width:100%;
-  aspect-ratio:2/1;
+  height:340px;
   border-radius:22px 22px 0 0;
   overflow:hidden;
   background:linear-gradient(160deg,#eaeff2 0%,#d8e2e7 100%);
@@ -151,11 +151,11 @@
 @media(max-width:800px){
   .hero{grid-template-columns:1fr}.heroCopy{padding:68px 20px 54px;justify-content:center}.heroImage{min-height:440px}.heroImageInner{clip-path:none}.locationCard{left:16px;right:auto;bottom:-20px;max-width:calc(100% - 32px)}.wrapGrid{grid-template-columns:1fr}.beginningImage{min-height:340px;margin-bottom:16px}.beginningImage figcaption{left:16px;bottom:-20px}.chapter{grid-template-columns:1fr}.chapterCopy{justify-content:center;padding:72px 20px 55px}.chapterImage{min-height:380px}.chapterImage:after{background:linear-gradient(180deg,var(--deep),transparent 35%)}.infrastructureHeader{align-items:flex-start;flex-direction:column}.machineGrid,.associationGrid{grid-template-columns:1fr}.machineImage{height:330px}
   .leaderGrid{grid-template-columns:1fr;gap:22px}
-  .leaderMedia{aspect-ratio:2/1}
+  .leaderMedia{height:300px}
 }
 @media(max-width:600px){
   :is(.page,.leadership,.journey,.relationships,.philosophy) .wrap,.wrapGrid{width:min(100% - 32px,1180px)}.heroCopy{padding-inline:16px}.heroTitle{font-size:clamp(2.7rem,14vw,4rem)}.heroText{font-size:.95rem}.heroActions{align-items:stretch;flex-direction:column}.primaryButton,.secondaryButton{width:100%}.heroImage{min-height:360px}.beginning{padding:70px 0}.beginningImage{min-height:285px}.editorialCopy h2,.sectionIntro h2,.sectionIntroLeft h2,.infrastructureHeader h2,.quoteBlock h2,.chapter h2{font-size:2.15rem}.journey{padding:74px 0}.sectionIntro{text-align:left}.sectionIntro .eyebrow{justify-content:flex-start}.timeline{display:block;margin-top:40px;padding-left:1px}.timeline:before{display:block;top:6px;bottom:12px;left:25px;right:auto;width:1px;height:auto;transform-origin:top;animation-name:lineDrawVertical}@keyframes lineDrawVertical{from{transform:scaleY(0)}to{transform:scaleY(1)}}.timeline li{display:grid;grid-template-columns:52px 1fr;gap:18px;text-align:left;padding:0 0 30px}.timelineIcon{width:52px;height:52px;margin:0;box-shadow:0 0 0 5px #f8fcfd}.timelineIcon svg{width:21px}.timeline h3{font-size:1.08rem}.timeline p{font-size:.82rem}.capabilities{grid-template-columns:1fr;gap:14px}.capabilities div+div{border-left:0;padding-left:0}.chapterImage{min-height:310px}.infrastructure,.relationships,.philosophy,.leadership{padding:54px 0}.machineImage{height:250px}.valueGrid{grid-template-columns:1fr;gap:25px}.valueGrid article{padding:0}.valueGrid article+article{border-left:0}.quoteBlock{text-align:left}.quoteBlock .eyebrow{justify-content:flex-start}
-  .leaderMedia{min-height:132px}
+  .leaderMedia{height:260px;min-height:0}
   .credibilityGrid{grid-template-columns:1fr}.credibilityGrid>div{padding:8px 0}.credibilityGrid>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}.cta{min-height:500px;align-items:flex-end;padding-bottom:58px}.cta:after{background:linear-gradient(0deg,var(--deep) 20%,rgba(7,31,43,.9) 60%,rgba(7,31,43,.25))}.ctaInner{width:calc(100% - 32px)}.ctaInner>div{flex-direction:column}.goldButton,.darkButton{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.timeline:before{animation:none}.machineImage img{transition:none}}

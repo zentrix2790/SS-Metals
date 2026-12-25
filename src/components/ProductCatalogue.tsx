@@ -130,7 +130,11 @@ export default function ProductCatalogue({
       <dialog
         ref={dialog}
         aria-labelledby="product-title"
-        onClose={() => setActive(null)}
+        onClose={(event) => {
+          // The zoom preview is a dialog inside this product dialog. Ignore its
+          // close event so the product details remain visible underneath.
+          if (event.target === event.currentTarget) setActive(null);
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}

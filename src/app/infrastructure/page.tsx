@@ -44,15 +44,28 @@ export default function InfrastructurePage() {
         <div aria-hidden="true" className="h-1 bg-gradient-to-r from-brand via-brass to-brand" />
       </section>
 
-      <section aria-label="Our capabilities" className="relative z-10 bg-steel-50 py-8 sm:py-10">
-        <div className="wrap grid gap-px overflow-hidden rounded-2xl border border-steel-200 bg-steel-200 shadow-lg sm:grid-cols-2 lg:grid-cols-4">
-          {capabilities.map(({ title, description, Icon }, index) => (
-            <article key={title} className="group bg-white p-5 transition duration-300 hover:bg-brass-light/30 sm:p-6" data-aos="fade-up" data-aos-delay={index * 70}>
-              <span className="grid size-11 place-items-center rounded-xl bg-brass-light text-brass-dark transition group-hover:bg-ink group-hover:text-brass"><Icon aria-hidden="true" className="size-5" /></span>
-              <h2 className="mt-4 font-display text-xl font-semibold text-ink">{title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-steel-700">{description}</p>
-            </article>
-          ))}
+      <section aria-label="Our capabilities" className="relative z-10 bg-steel-50 py-10 sm:py-14">
+        <div className="wrap">
+          <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brass-dark">How we work</span>
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Built around your requirements</h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-steel-700">From material preparation to dispatch, each step is handled with care.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {capabilities.map(({ title, description, Icon }, index) => (
+              <article key={title} className="group relative flex min-h-52 flex-col overflow-hidden rounded-xl border border-steel-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lg sm:p-6" data-aos="fade-up" data-aos-delay={index * 70}>
+                <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brass to-brass-dark transition-transform duration-300 group-hover:scale-x-100" />
+                <div className="flex items-center justify-between">
+                  <span className="grid size-11 place-items-center rounded-xl bg-brass-light text-brass-dark transition duration-300 group-hover:bg-ink group-hover:text-brass"><Icon aria-hidden="true" className="size-5" /></span>
+                  <span className="font-display text-sm font-semibold tracking-[0.12em] text-steel-400">0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold text-ink sm:text-xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel-700">{description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

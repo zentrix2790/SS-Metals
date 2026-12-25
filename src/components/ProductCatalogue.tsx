@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import SmartImage from "@/components/SmartImage";
 import { waLink } from "@/lib/site";
 import type { Product } from "@/lib/types";
@@ -23,29 +23,15 @@ export default function ProductCatalogue({
   const [q, setQ] = useState("");
   const [active, setActive] = useState<Product | null>(null);
 
-  useEffect(() => {
-    setCat(categories.includes(initialCategory) ? initialCategory : "All");
-  }, [initialCategory, categories]);
-
   const list = products.filter(
     (p) =>
       (cat === "All" || p.category === cat) &&
       p.name.toLowerCase().includes(q.trim().toLowerCase()),
   );
 
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActive(null);
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [active]);
-
   return (
     <div>
+      <div className="rounded-2xl border border-steel-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {categories.map((c) => (
@@ -54,7 +40,7 @@ export default function ProductCatalogue({
               type="button"
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
+              className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
                 cat === c
                   ? "border-brand bg-brand text-white"
                   : "border-steel-300 bg-white hover:border-brand"
@@ -70,8 +56,9 @@ export default function ProductCatalogue({
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search products"
           aria-label="Search products"
-          className="field md:max-w-xs"
+          className="field rounded-lg md:max-w-xs"
         />
+      </div>
       </div>
 
       <p className="mt-4 text-sm text-steel-500">
@@ -83,28 +70,28 @@ export default function ProductCatalogue({
           No products match. Try another category or clear the search.
         </p>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
           {list.map((p) => (
             <article
               key={p.id}
               suppressHydrationWarning
-              className="flex flex-col overflow-hidden rounded border border-steel-200 bg-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-steel-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lg"
             >
               <button
                 type="button"
-                onClick={() => setActive(p)}
-                className="text-left"
+                onClick={() => setActive((current) => current?.id === p.id ? null : p)}
+                className="w-full overflow-hidden bg-steel-50 text-left"
                 aria-label={`Quick view ${p.name}`}
               >
-                <SmartImage src={p.image_url} alt={p.name} className="aspect-square w-full" />
+                <SmartImage src={p.image_url} alt={p.name} className="aspect-square w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:p-5" />
               </button>
-              <div className="flex flex-1 flex-col p-3">
-                <p className="text-xs text-steel-500">{p.category}</p>
-                <h3 className="font-display text-lg font-semibold leading-tight">{p.name}</h3>
-                <div className="mt-auto flex gap-3 pt-3 text-sm font-semibold">
+              <div className="flex flex-1 flex-col border-t-2 border-brass p-3 sm:p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-brass-dark sm:text-xs">{p.category}</p>
+                <h3 className="mt-1 font-display text-base font-semibold leading-tight text-ink sm:text-lg">{p.name}</h3>
+                <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-3 text-xs font-semibold sm:text-sm">
                   <button
                     type="button"
-                    onClick={() => setActive(p)}
+                    onClick={() => setActive((current) => current?.id === p.id ? null : p)}
                     className="text-brand hover:underline"
                   >
                     Quick view
@@ -119,55 +106,34 @@ export default function ProductCatalogue({
                   </a>
                 </div>
               </div>
+              {active?.id === p.id && (
+                <div className="absolute inset-x-2 bottom-2 z-20 rounded-xl border border-steel-200 bg-white p-3 shadow-xl sm:inset-x-3 sm:bottom-3 sm:p-4">
+                  <button
+                    type="button"
+                    onClick={() => setActive(null)}
+                    className="absolute right-2 top-2 rounded-md border border-steel-200 px-2 py-1 text-[10px] font-semibold text-steel-600 hover:bg-steel-50"
+                  >
+                    Close
+                  </button>
+                  <p className="pr-12 text-[10px] font-semibold uppercase tracking-wide text-brass-dark">{p.category}</p>
+                  <h4 className="mt-1 pr-12 font-display text-base font-bold leading-tight text-ink sm:text-lg">{p.name}</h4>
+                  <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-steel-700 sm:text-xs">{p.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a href={waLink(`Hello, I am inquiring about ${p.name}`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-8 px-2.5 py-1.5 text-[10px] sm:text-xs">
+                      WhatsApp enquiry
+                    </a>
+                    <Link href={`/contact?product=${encodeURIComponent(p.name)}`} className="btn btn-outline min-h-8 px-2.5 py-1.5 text-[10px] sm:text-xs">
+                      Request quote
+                    </Link>
+                  </div>
+                </div>
+              )}
             </article>
           ))}
         </div>
       )}
 
-      {active && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]"
-          onClick={() => setActive(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.name}
-        >
-          <div
-            className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/70 bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
-              <div className="flex min-h-52 items-center justify-center bg-steel-50 p-3 sm:min-h-64 sm:p-5">
-                <SmartImage src={active.image_url} alt={active.name} className="aspect-square w-full rounded-lg object-contain" />
-              </div>
-              <div className="flex flex-col justify-center p-4 sm:p-6">
-                <p className="text-xs font-medium text-brass-dark">{active.category}</p>
-                <h2 className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">{active.name}</h2>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-steel-700">{active.description}</p>
-                <div className="mt-5 flex flex-col gap-2">
-                  <a
-                    href={waLink(`Hello, I am inquiring about ${active.name}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary min-h-10 px-3 py-2 text-xs sm:text-sm"
-                  >
-                    Inquire on WhatsApp
-                  </a>
-                  <Link
-                    href={`/contact?product=${encodeURIComponent(active.name)}`}
-                    className="btn btn-outline min-h-10 px-3 py-2 text-xs sm:text-sm"
-                  >
-                    Request quotation
-                  </Link>
-                  <button type="button" onClick={() => setActive(null)} className="btn min-h-10 border border-steel-200 px-3 py-2 text-xs text-steel-700 hover:bg-steel-50 sm:text-sm">
-                    Close
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+
     </div>
   );
 }

@@ -2,7 +2,7 @@ export const site = {
   name: "SS Metals",
   tagline: "Utensils & Farma Manufacturers · Pipes, Tubes & Metal Suppliers",
   established: "1987",
-  proprietor: "Mr. Pradeep Kumar Agarwal",
+  proprietor: "Mr. Pulkit Agarwal (CA)",
   specialty:
     "Manufacturers of stainless steel utensils and farma design; suppliers of pipes, tubes, flanges, round bars, non-ferrous metals, scrap, and related industrial products.",
   email: "ssmetalsm@gmail.com",

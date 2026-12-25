@@ -18,7 +18,7 @@ export const SITE = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3001"),
-  proprietor: "Mr. Pradeep Kumar Agarwal",
+  proprietor: "Mr. Pulkit Agarwal (CA)",
 };
 
 /** Products SS Metals manufactures in-house */

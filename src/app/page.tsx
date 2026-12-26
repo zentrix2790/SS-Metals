@@ -260,19 +260,19 @@ export default function HomePage() {
       <FaqSection limit={4} showViewAll bgClassName="bg-white" />
 
       <section className="bg-ink text-white overflow-hidden">
-        <div className="wrap py-14 text-center" data-aos="zoom-in" suppressHydrationWarning>
-          <h2 className="h-section mx-auto max-w-4xl text-balance">
+        <div className="wrap py-7 text-center sm:py-14" data-aos="zoom-in" suppressHydrationWarning>
+          <h2 className="h-section mx-auto max-w-4xl text-balance text-2xl sm:text-4xl">
             Partner with leading stainless steel, raw material supplier & products manufacturer
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-steel-300">
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-steel-300 sm:mt-3 sm:text-base">
             Custom-dimension unfinished utensils, Urgent Requirement dispatch or raw steel coils and
             circles – our team will help with your requirement.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="btn btn-brass">
+          <div className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-7 sm:gap-3">
+            <Link href="/contact" className="btn btn-brass !min-h-10 !px-4 !py-2 sm:!min-h-11 sm:!px-5 sm:!py-3">
               Send business enquiry
             </Link>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-dark-outline">
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-dark-outline !min-h-10 !px-4 !py-2 sm:!min-h-11 sm:!px-5 sm:!py-3">
               Chat on WhatsApp
             </a>
           </div>

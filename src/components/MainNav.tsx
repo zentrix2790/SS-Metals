@@ -54,16 +54,16 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
 
   return (
     <div className="border-b border-steel-200 bg-white">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8 lg:py-2">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-1.5 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8 lg:py-2">
         {/* Left: Brand Logo */}
-        <Link href="/" className="flex shrink-0 items-center py-1" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
           <Image
             src="/ss-metals-logo-new.png"
             alt={`${SITE.name} Logo`}
             width={160}
             height={160}
             priority
-            className="h-11 w-11 sm:h-13 sm:w-13 lg:h-14 lg:w-14 object-contain transition-transform duration-200 hover:scale-105"
+            className="h-9 w-9 sm:h-12 sm:w-12 lg:h-14 lg:w-14 object-contain transition-transform duration-200 hover:scale-105"
           />
         </Link>
 
@@ -125,13 +125,13 @@ function MainNavContent({ isUrgent }: { isUrgent: boolean }) {
         {/* Mobile menu 3-bar icon button */}
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-steel-300 bg-white text-steel-700 transition hover:bg-steel-50 hover:text-brand focus-visible:outline-brand lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-steel-300 bg-white text-steel-700 transition hover:bg-steel-50 hover:text-brand focus-visible:outline-brand lg:hidden"
           aria-expanded={open}
           aria-controls={open ? "mobile-nav" : undefined}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 

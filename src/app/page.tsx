@@ -24,7 +24,7 @@ export default function HomePage() {
     <>
       <section className="relative bg-ink">
         <div className="grid min-h-[520px] lg:grid-cols-[48%_52%]">
-          <div className="flex items-center bg-[repeating-linear-gradient(130deg,transparent_0,transparent_22px,rgba(219,234,246,0.055)_23px,transparent_24px)] px-6 py-12 sm:px-12 lg:px-[clamp(3rem,7vw,9rem)]" data-aos="fade-right">
+          <div className="flex items-center px-6 py-12 sm:px-12 lg:px-[clamp(3rem,7vw,9rem)]" data-aos="fade-right">
             <div>
             <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,9vw,2.8rem)] lg:text-[clamp(2.5rem,4.1vw,4.65rem)] wrap-anywhere font-bold leading-[0.94] tracking-tight text-white">Built on Trust.<span className="block text-brass">Evolved through Manufacturing.</span></h1>
             <p className="mt-5 max-w-xl text-[0.96rem] leading-relaxed text-steel-200">

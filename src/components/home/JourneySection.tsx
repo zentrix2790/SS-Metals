@@ -3,11 +3,11 @@ import { CircleDot, Handshake, Settings, TrendingUp, UserRound } from "lucide-re
 import "@/app/company-profile/page.module.css";
 
 const journey = [
-  [CircleDot, "The Beginning", "A Trading Foundation", "The journey began with Salem stainless-steel coils and a disciplined focus on dependable material.", "/images/company-profile/company-beginning-illustrative.png", "archive"],
-  [Handshake, "Trust & Association", "Relationships Built the Reach", "Consistent service strengthened customer confidence, while the VINOD association expanded activity across Western Uttar Pradesh.", "/about/plant-overview.jpg", "heritage"],
-  [UserRound, "2013 · Next Generation", "A New Operating Outlook", "Mr. Pulkit Agarwal (CA) joined the business and advanced the shift toward automation, efficiency, and bulk production.", "/images/company-profile/transformation-2013-illustrative.png", "transition"],
-  [Settings, "Manufacturing Transformation", "Capability Moved In-House", "Circle production, coil slitting, and cut-to-length machinery created a stronger value-added processing setup.", "/images/company-profile/coil-slitting-line-illustrative.png", "industry"],
-  [TrendingUp, "Today", "Stronger. Modern. Trusted.", "Sourcing knowledge, modern infrastructure, and established industry relationships now operate as one connected capability.", "/images/company-profile/hero-steel-coils-generated.png", "today"],
+  [CircleDot, "The Beginning", "A Trading Foundation", "The journey began with Salem stainless-steel coils and a disciplined focus on dependable material.", "/images/company-profile/company-beginning-illustrative.webp", "archive"],
+  [Handshake, "Trust & Association", "Relationships Built the Reach", "Consistent service strengthened customer confidence, while the VINOD association expanded activity across Western Uttar Pradesh.", "/about/plant-overview.webp", "heritage"],
+  [UserRound, "2013 · Next Generation", "A New Operating Outlook", "Mr. Pulkit Agarwal (CA) joined the business and advanced the shift toward automation, efficiency, and bulk production.", "/images/company-profile/transformation-2013-illustrative.webp", "transition"],
+  [Settings, "Manufacturing Transformation", "Capability Moved In-House", "Circle production, coil slitting, and cut-to-length machinery created a stronger value-added processing setup.", "/images/company-profile/coil-slitting-line-illustrative.webp", "industry"],
+  [TrendingUp, "Today", "Stronger. Modern. Trusted.", "Sourcing knowledge, modern infrastructure, and established industry relationships now operate as one connected capability.", "/images/company-profile/hero-steel-coils-generated.webp", "today"],
 ] as const;
 
 export default function JourneySection() {

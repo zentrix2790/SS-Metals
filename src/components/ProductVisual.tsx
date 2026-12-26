@@ -14,9 +14,9 @@ const outlines: Record<string, string> = {
   "Bath Bucket": "M16 35L26 81Q50 92 74 81L84 35 M16 35a34 8 0 1 0 68 0a34 8 0 1 0-68 0 M19 42C21 1 79 1 81 42",
 };
 
-export default function ProductVisual({ product, className }: { product: Product; className: string }) {
+export default function ProductVisual({ product, className, sizes }: { product: Product; className: string; sizes?: string }) {
   if (product.image_url || !outlines[product.name]) {
-    return <SmartImage src={product.image_url} alt={product.name} className={className} />;
+    return <SmartImage src={product.image_url} alt={product.name} sizes={sizes} className={className} />;
   }
   return (
     <div className={`flex flex-col items-center justify-center bg-steel-50 text-brand ${className}`}>

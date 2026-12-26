@@ -94,7 +94,7 @@ export default function ProductCatalogue({
               className="group relative flex flex-col overflow-hidden rounded-xl border border-steel-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brass/60 hover:shadow-lg"
             >
               <div className="overflow-hidden bg-steel-50">
-                <ProductVisual product={p} className="aspect-square w-full object-contain! p-3 transition-transform duration-500 group-hover:scale-105 sm:p-5" />
+                <ProductVisual product={p} sizes="(max-width: 639px) 45vw, (max-width: 767px) 45vw, (max-width: 1279px) 30vw, 22vw" className="aspect-square w-full object-contain! p-3 transition-transform duration-500 group-hover:scale-105 sm:p-5" />
               </div>
               <div className="flex flex-1 flex-col border-t-2 border-brass p-3 sm:p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-brass-dark sm:text-xs">{p.category}</p>

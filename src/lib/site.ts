@@ -53,7 +53,7 @@ export const STATS = [
 
 export const INFRA = [
   {
-    src: "/about/plant-overview.jpg",
+    src: "/about/plant-overview.webp",
     caption: "Plant overview — Moradabad",
   },
   {

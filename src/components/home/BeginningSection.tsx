@@ -6,7 +6,7 @@ export default function BeginningSection() {
       <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] lg:gap-14 lg:items-center">
         <figure className="relative overflow-visible lg:-ml-6" data-aos="fade-right">
           <Image
-            src="/images/company-profile/company-beginning-illustrative.png"
+            src="/images/company-profile/company-beginning-illustrative.webp"
             alt="Illustrative view of SS Metals' early stainless-steel trading roots"
             sizes="(min-width: 1024px) 48vw, 100vw"
             width={1200}

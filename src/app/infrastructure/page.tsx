@@ -21,7 +21,7 @@ export default function InfrastructurePage() {
   return (
     <>
       <section className="relative isolate min-h-[400px] overflow-hidden bg-ink text-white sm:min-h-[450px] lg:min-h-[490px]">
-        <SmartImage priority sizes="100vw" src="/about/plant-overview.jpg" alt="Stainless steel production facility" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <SmartImage priority sizes="100vw" src="/about/plant-overview.webp" alt="Stainless steel production facility" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/70 via-transparent to-ink/20" />
         <div className="wrap flex min-h-[400px] items-center py-10 sm:min-h-[450px] sm:py-12 lg:min-h-[490px]">

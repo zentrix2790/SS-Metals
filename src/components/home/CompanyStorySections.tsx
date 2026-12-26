@@ -72,7 +72,7 @@ export default function CompanyStorySections({ section = "all" }: { section?: "s
             </div>
             <Link href="/company-profile" className="btn btn-brass mt-8">Explore our journey <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className="overflow-hidden rounded" data-aos="fade-left"><Image src="/images/company-profile/transformation-2013-illustrative.png" alt="SS Metals' modern manufacturing transformation" width={1200} height={800} className="aspect-[4/3] w-full object-cover" /></div>
+          <div className="overflow-hidden rounded" data-aos="fade-left"><Image src="/images/company-profile/transformation-2013-illustrative.webp" alt="SS Metals' modern manufacturing transformation" width={1200} height={800} className="aspect-[4/3] w-full object-cover" /></div>
         </div>
       </section>
       </>}
@@ -81,7 +81,7 @@ export default function CompanyStorySections({ section = "all" }: { section?: "s
       <section className="section overflow-hidden bg-steel-50">
         <div className="wrap">
           <div className="max-w-2xl" data-aos="fade-up"><h2 className="h-section mt-3">Associations that strengthen our supply chain.</h2><p className="mt-3 text-steel-700">Connections across the sector broaden access to established material and product ecosystems.</p></div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">{relationships.map(([name, label, logo], index) => <article key={name} data-aos="fade-up" data-aos-delay={index * 80} className="rounded border border-steel-200 bg-white p-6"><div className="flex h-20 items-center"><Image src={logo} alt={`${name} logo`} width={220} height={80} className="max-h-16 w-auto object-contain" unoptimized /></div><p className="mt-4 font-display text-lg font-bold text-ink">{name}</p><p className="mt-1 text-sm text-steel-600">{label}</p></article>)}</div>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">{relationships.map(([name, label, logo], index) => <article key={name} data-aos="fade-up" data-aos-delay={index * 80} className="rounded border border-steel-200 bg-white p-6"><div className="flex h-20 items-center"><Image src={logo} alt={`${name} logo`} width={220} height={80} className="max-h-16 w-auto object-contain" /></div><p className="mt-4 font-display text-lg font-bold text-ink">{name}</p><p className="mt-1 text-sm text-steel-600">{label}</p></article>)}</div>
         </div>
       </section>
       </>}

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const supplyDetails = [
-  { label: "Coil", Icon: Layers3, image: "/images/company-profile/hero-steel-coils-generated.png" },
+  { label: "Coil", Icon: Layers3, image: "/images/company-profile/hero-steel-coils-generated.webp" },
   { label: "Sheet", Icon: Ruler, image: "/hero/perforated-sheets.jpg" },
   { label: "Circle", Icon: CircleDot, image: "/products/round-bars.jpg" },
-  { label: "Blank", Icon: Box, image: "/images/company-profile/automatic-circle-production-illustrative.png" },
+  { label: "Blank", Icon: Box, image: "/images/company-profile/automatic-circle-production-illustrative.webp" },
   { label: "Wire", Icon: Cable, image: "/hero/flanges.jpg" },
   { label: "Rod", Icon: Shell, image: "/products/round-bars.jpg" },
   { label: "Pipe", Icon: Truck, image: "/hero/pipes-tubes.jpg" },
@@ -25,7 +25,7 @@ export default function SupplierIndexPage() {
     <>
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <Image
-          src="/images/company-profile/hero-steel-coils-generated.png"
+          src="/images/company-profile/hero-steel-coils-generated.webp"
           alt="Stainless steel coils ready for industrial supply"
           fill
           priority

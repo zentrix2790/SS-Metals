@@ -40,7 +40,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative min-h-[360px] lg:min-h-[520px]" data-aos="fade-left">
-            <SmartImage priority sizes="(min-width: 1024px) 52vw, 100vw" src="/images/company-profile/hero-steel-coils-generated.png" alt="Stainless-steel processing facility" className="h-full min-h-[360px] w-full object-cover lg:min-h-[520px]" />
+            <SmartImage priority sizes="(min-width: 1024px) 52vw, 100vw" src="/images/company-profile/hero-steel-coils-generated.webp" alt="Stainless-steel processing facility" className="h-full min-h-[360px] w-full object-cover lg:min-h-[520px]" />
             <div className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-ink/85 to-transparent" />
             <div
               className="absolute z-10 -bottom-5 left-4 right-4 sm:right-auto sm:left-[14%] flex items-center gap-3 rounded-[10px] border border-white/80 bg-white/95 px-[18px] py-3.5 shadow-[0_16px_36px_rgba(7,31,43,0.18),0_4px_12px_rgba(7,31,43,0.08)] backdrop-blur-sm"

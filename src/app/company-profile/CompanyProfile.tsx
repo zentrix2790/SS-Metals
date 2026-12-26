@@ -29,7 +29,7 @@ const journey = [
     era: "The Beginning",
     title: "A Trading Foundation",
     text: "The journey began with Salem stainless-steel coils and a disciplined focus on dependable material.",
-    image: "/images/company-profile/company-beginning-illustrative.png",
+    image: "/images/company-profile/company-beginning-illustrative.webp",
     tone: "archive",
   },
   {
@@ -37,7 +37,7 @@ const journey = [
     era: "Trust & Association",
     title: "Relationships Built the Reach",
     text: "Consistent service strengthened customer confidence, while the VINOD association expanded activity across Western Uttar Pradesh.",
-    image: "/about/plant-overview.jpg",
+    image: "/about/plant-overview.webp",
     tone: "heritage",
   },
   {
@@ -45,7 +45,7 @@ const journey = [
     era: "2013 · Next Generation",
     title: "A New Operating Outlook",
     text: "Mr. Pulkit Agarwal (CA) joined the business and advanced the shift toward automation, efficiency, and bulk production.",
-    image: "/images/company-profile/transformation-2013-illustrative.png",
+    image: "/images/company-profile/transformation-2013-illustrative.webp",
     tone: "transition",
   },
   {
@@ -53,7 +53,7 @@ const journey = [
     era: "Manufacturing Transformation",
     title: "Capability Moved In-House",
     text: "Circle production, coil slitting, and cut-to-length machinery created a stronger value-added processing setup.",
-    image: "/images/company-profile/coil-slitting-line-illustrative.png",
+    image: "/images/company-profile/coil-slitting-line-illustrative.webp",
     tone: "industry",
   },
   {
@@ -61,15 +61,15 @@ const journey = [
     era: "Today",
     title: "Stronger. Modern. Trusted.",
     text: "Sourcing knowledge, modern infrastructure, and established industry relationships now operate as one connected capability.",
-    image: "/images/company-profile/hero-steel-coils-generated.png",
+    image: "/images/company-profile/hero-steel-coils-generated.webp",
     tone: "today",
   },
 ] as const;
 
 const machines = [
-  [CircleDot, "Automatic Circle Production", "Stainless-steel circles prepared for repeatable downstream forming.", "/images/company-profile/automatic-circle-production-illustrative.png", "center", "Circle Forming"],
-  [Scissors, "Automatic Coil Slitting Line", "Wide coils converted into application-specific strip widths.", "/images/company-profile/coil-slitting-line-illustrative.png", "center", "Width Processing"],
-  [Ruler, "Automatic Length Cutting", "Sheet material cut to controlled lengths for planned production use.", "/images/company-profile/length-cutting-line-illustrative.png", "center", "Cut-to-Length"],
+  [CircleDot, "Automatic Circle Production", "Stainless-steel circles prepared for repeatable downstream forming.", "/images/company-profile/automatic-circle-production-illustrative.webp", "center", "Circle Forming"],
+  [Scissors, "Automatic Coil Slitting Line", "Wide coils converted into application-specific strip widths.", "/images/company-profile/coil-slitting-line-illustrative.webp", "center", "Width Processing"],
+  [Ruler, "Automatic Length Cutting", "Sheet material cut to controlled lengths for planned production use.", "/images/company-profile/length-cutting-line-illustrative.webp", "center", "Cut-to-Length"],
 ] as const;
 
 const workflow = [
@@ -191,14 +191,14 @@ export default function CompanyProfileExperience() {
         </div>
       </div></div>
       <div className={styles.heroImage} data-aos="fade-left">
-        <Image src="/images/company-profile/hero-steel-coils-generated.png" alt="Illustrative stainless-steel processing facility with coils and production machinery" fill priority sizes="(max-width: 900px) 100vw, 52vw" />
+        <Image src="/images/company-profile/hero-steel-coils-generated.webp" alt="Illustrative stainless-steel processing facility with coils and production machinery" fill priority sizes="(max-width: 900px) 100vw, 52vw" />
         <div className={styles.locationCard} data-aos="fade-up" data-aos-delay="280"><MapPin /><div><strong>Moradabad, Uttar Pradesh</strong><span>Stainless Steel · Processing · Manufacturing</span></div></div>
       </div>
     </section>
 
     <section className={styles.beginning}><div className={styles.wrapGrid}>
       <figure className={styles.beginningImage} data-aos="fade-right">
-        <Image src="/images/company-profile/company-beginning-illustrative.png" alt="Illustrative period industrial yard representing the company’s early stainless-steel trading story" fill sizes="(max-width: 900px) 100vw, 48vw" />
+        <Image src="/images/company-profile/company-beginning-illustrative.webp" alt="Illustrative period industrial yard representing the company’s early stainless-steel trading story" fill sizes="(max-width: 900px) 100vw, 48vw" />
         <figcaption><span>Trading Roots</span>Salem Stainless-Steel Coils</figcaption>
       </figure>
       <div className={styles.editorialCopy} data-aos="fade-left"><Eyebrow>Our Beginning</Eyebrow><h2>A Foundation Built Around Quality.</h2>
@@ -262,7 +262,7 @@ export default function CompanyProfileExperience() {
           <div data-aos="fade-up" data-aos-delay="160"><Target /><span>Precision Processing</span></div>
         </div>
       </div></div>
-      <div className={styles.chapterImage} data-aos="fade-left"><Image src="/images/company-profile/transformation-2013-illustrative.png" alt="Illustrative modern processing line representing the company’s 2013 transformation" fill sizes="(max-width: 900px) 100vw, 52vw" /></div>
+      <div className={styles.chapterImage} data-aos="fade-left"><Image src="/images/company-profile/transformation-2013-illustrative.webp" alt="Illustrative modern processing line representing the company’s 2013 transformation" fill sizes="(max-width: 900px) 100vw, 52vw" /></div>
     </section>
 
     <section className={styles.infrastructure}><div className={styles.wrap}>
@@ -324,7 +324,7 @@ export default function CompanyProfileExperience() {
 
     <section className={styles.relationships}><div className={styles.wrap}>
       <div className={styles.sectionIntroLeft} data-aos="fade-up"><Eyebrow>Industry Relationships</Eyebrow><h2>Associations That Strengthen Our Supply Chain.</h2><p>Connections across the sector broaden access to established material and product ecosystems.</p></div>
-      <div className={styles.associationGrid}>{associations.map(([name, label, text, logo], index) => <article key={name} data-aos="fade-up" data-aos-delay={index * 80}><div className={styles.wordmark}><Image className={styles.associationLogo} src={logo} alt={`${name} logo`} width={240} height={90} sizes="220px" unoptimized /></div><span>{label}</span><p>{text}</p></article>)}</div>
+      <div className={styles.associationGrid}>{associations.map(([name, label, text, logo], index) => <article key={name} data-aos="fade-up" data-aos-delay={index * 80}><div className={styles.wordmark}><Image className={styles.associationLogo} src={logo} alt={`${name} logo`} width={240} height={90} sizes="220px" /></div><span>{label}</span><p>{text}</p></article>)}</div>
     </div></section>
 
     <section className={styles.philosophy}><div className={styles.wrap}>
@@ -339,6 +339,6 @@ export default function CompanyProfileExperience() {
       <div><Building2 /><p><strong>Registered Business</strong><span>Public registration details available on request</span></p></div>
     </div></section>
 
-    <section className={styles.cta}><Image src="/about/plant-overview.jpg" alt="" fill sizes="100vw" aria-hidden="true" /><div className={styles.ctaInner} data-aos="fade-up"><h2>Looking for a Dependable Stainless-Steel Partner?</h2><p>Share your material brief with a team that understands both trade and shop-floor conversion.</p><div><Link href="/contact?type=urgent" className={styles.goldButton}>Discuss Your Requirement <ArrowRight /></Link><Link href="/infrastructure" className={styles.darkButton}>View Infrastructure <ArrowRight /></Link></div></div></section>
+    <section className={styles.cta}><Image src="/about/plant-overview.webp" alt="" fill sizes="100vw" aria-hidden="true" /><div className={styles.ctaInner} data-aos="fade-up"><h2>Looking for a Dependable Stainless-Steel Partner?</h2><p>Share your material brief with a team that understands both trade and shop-floor conversion.</p><div><Link href="/contact?type=urgent" className={styles.goldButton}>Discuss Your Requirement <ArrowRight /></Link><Link href="/infrastructure" className={styles.darkButton}>View Infrastructure <ArrowRight /></Link></div></div></section>
   </div>;
 }
